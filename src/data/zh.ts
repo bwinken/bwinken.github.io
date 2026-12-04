@@ -9,7 +9,7 @@ export const zh: LocaleContent = {
   name: 'Win-Ken (Kane) Beh 馬咏治',
   intro: [
     '我是 AI Team Lead，帶領團隊把 AI 真正落地到企業內部。除了開發 AI 應用，我也負責定義團隊的軟體開發流程（SDLC）、建置 Lakehouse 架構的資料中台並推動資料治理，以及維運橫跨地端與多雲的 in-house 推論服務。',
-    '我在國立臺灣大學電機工程學研究所攻讀博士，研究演算法，也有 IC 設計的背景。進入業界後轉向 AI，從工程師做起，到現在帶領整個團隊。',
+    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。進入業界後轉向 AI，從工程師做起，到現在帶領整個團隊。',
   ],
   experience: [
     {
@@ -28,15 +28,15 @@ export const zh: LocaleContent = {
       role: '實習生',
       org: '群聯電子',
       period: '2022',
-      highlights: ['開發資料集精簡方法，在維持 AOI 檢測準確率下減少訓練資料'],
+      highlights: ['AOI 檢測的訓練資料精簡方法'],
     },
   ],
   education: [
     {
-      degree: '電機工程學研究所 博士',
+      degree: '電子工程學研究所 博士',
       school: '國立臺灣大學',
       period: '2018 – 2023',
-      note: '研究方向：演算法',
+      note: '學士逕讀博士・研究方向：演算法',
     },
     { degree: '電機工程學系 學士', school: '國立臺灣大學', period: '2014 – 2018' },
   ],

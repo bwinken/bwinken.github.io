@@ -9,7 +9,7 @@ export const en: LocaleContent = {
   name: 'Win-Ken (Kane) Beh',
   intro: [
     'I lead an AI team that puts AI into real use inside the enterprise. Besides building AI applications, I define the team’s software development lifecycle (SDLC), build our lakehouse data platform and drive data governance, and run an in-house inference service that spans on-prem and multiple clouds.',
-    'I did my PhD at the Graduate Institute of Electrical Engineering, National Taiwan University, researching algorithms, and I have a background in IC design. After moving to industry I switched to AI, starting as an engineer and now leading the team.',
+    'I studied Electrical Engineering at National Taiwan University and went straight from my bachelor’s into the PhD program at NTU’s Graduate Institute of Electronics Engineering, researching algorithms, and I have a background in IC design. After moving to industry I switched to AI, starting as an engineer and now leading the team.',
   ],
   experience: [
     {
@@ -28,15 +28,15 @@ export const en: LocaleContent = {
       role: 'Intern',
       org: 'Phison Electronics',
       period: '2022',
-      highlights: ['Developed a dataset-reduction method that keeps AOI inspection accuracy with less training data'],
+      highlights: ['Training-data reduction for AOI inspection'],
     },
   ],
   education: [
     {
-      degree: 'Ph.D., Electrical Engineering',
+      degree: 'Ph.D., Electronics Engineering',
       school: 'National Taiwan University',
       period: '2018 – 2023',
-      note: 'Research: algorithms',
+      note: 'Direct PhD (no master’s) · Research: algorithms',
     },
     { degree: 'B.S., Electrical Engineering', school: 'National Taiwan University', period: '2014 – 2018' },
   ],
