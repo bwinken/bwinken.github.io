@@ -8,6 +8,7 @@ export const zh: LocaleContent = {
   name: '馬咏治',
   altName: 'Win-Ken (Kane) Beh',
   headline: 'AI 團隊負責人',
+  tagline: '打造企業級 AI 基礎架構。',
   statement:
     '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在 IC 設計公司帶領 AI 團隊，負責內部的 AI 應用、模型推論服務與資料平台。',
   scaleTitle: '從零開始，到全公司都在用。',

@@ -8,6 +8,7 @@ export const en: LocaleContent = {
   },
   name: 'Win-Ken (Kane) Beh',
   headline: 'AI Team Lead',
+  tagline: 'Building enterprise AI infrastructure.',
   statement:
     'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at an IC design company, responsible for internal AI applications, model inference and the data platform.',
   scaleTitle: 'From nothing to company-wide.',

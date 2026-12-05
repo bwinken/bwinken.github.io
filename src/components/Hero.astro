@@ -21,6 +21,7 @@ const c = content[locale];
     <p class="headline">{c.headline}</p>
     <h1 class="name">{c.name}</h1>
     {c.altName && <p class="alt">{c.altName}</p>}
+    <p class="tagline">{c.tagline}</p>
     <div class="buttons">
       <EmailLink class="btn btn-filled interactive">
         <Icon name="mail" />
@@ -89,9 +90,15 @@ const c = content[locale];
     letter-spacing: 0.04em;
   }
   .alt {
-    margin-top: 16px;
-    font-size: clamp(18px, 2.4vw, 26px);
+    margin-top: 12px;
+    font-size: clamp(16px, 2vw, 22px);
     color: var(--on-surface-variant);
+  }
+  .tagline {
+    margin-top: 28px;
+    font-size: clamp(22px, 3.2vw, 36px);
+    font-weight: 500;
+    line-height: 1.3;
   }
   .buttons {
     margin-top: 40px;
