@@ -63,7 +63,7 @@ export const en: LocaleContent = {
       degree: 'Ph.D., Electronics Engineering',
       school: 'National Taiwan University',
       period: '2018 – 2023',
-      note: 'Direct entry from B.S.; research in algorithms',
+      note: 'Fast-tracked from M.S. to Ph.D.; research in algorithms',
     },
     { degree: 'B.S., Electrical Engineering', school: 'National Taiwan University', period: '2014 – 2018' },
   ],

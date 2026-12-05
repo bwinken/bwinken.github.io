@@ -64,7 +64,7 @@ export const zh: LocaleContent = {
       degree: '電子工程學研究所 博士',
       school: '國立臺灣大學',
       period: '2018 – 2023',
-      note: '學士逕讀博士，研究方向為演算法',
+      note: '碩士逕讀博士，研究方向為演算法',
     },
     { degree: '電機工程學系 學士', school: '國立臺灣大學', period: '2014 – 2018' },
   ],
