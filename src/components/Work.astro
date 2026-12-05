@@ -1,0 +1,97 @@
+---
+/** 主要工作：依時間順序編號，讀起來是一條故事線 */
+import { content, type Locale } from '../data';
+import Section from './Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<Section title={c.ui.work} id="work">
+  <ol class="work">
+    {
+      c.work.map((w, i) => (
+        <li class="item">
+          <div class="eyebrow">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <span class="area">{w.area}</span>
+          </div>
+          <h3 class="title">{w.title}</h3>
+          <p>{w.body}</p>
+          {w.points && (
+            <ul class="points">
+              {w.points.map((p) => (
+                <li>{p}</li>
+              ))}
+            </ul>
+          )}
+          {w.result && <p class="result">{w.result}</p>}
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .work {
+    display: grid;
+    gap: var(--space-5);
+  }
+  .item {
+    display: grid;
+    gap: var(--space-2);
+    break-inside: avoid;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-size: var(--fs-small);
+  }
+  .num {
+    color: var(--accent);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+  .area {
+    color: var(--faint);
+    letter-spacing: 0.04em;
+  }
+  .title {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+  .points {
+    display: grid;
+    gap: var(--space-2);
+    font-size: var(--fs-meta);
+    color: var(--muted);
+  }
+  .points li {
+    position: relative;
+    padding-left: 16px;
+  }
+  .points li::before {
+    content: '';
+    position: absolute;
+    left: 2px;
+    top: 0.8em;
+    width: 6px;
+    height: 1px;
+    background: var(--faint);
+  }
+  .result {
+    justify-self: start;
+    margin-top: var(--space-1);
+    padding: 4px 10px;
+    font-size: var(--fs-meta);
+    font-weight: 700;
+    color: var(--accent);
+    background: var(--accent-soft);
+    border-left: 2px solid var(--accent);
+  }
+</style>

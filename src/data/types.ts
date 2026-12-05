@@ -1,40 +1,47 @@
 export type Locale = 'zh' | 'en';
 
-export interface Experience {
-  role: string;
-  org: string;
-  /** 例如 "2023 – 現在" / "2023 – Present" */
+/** 頁首下方的關鍵數字 */
+export interface Stat {
+  value: string;
+  label: string;
+}
+
+/** 「主要工作」裡的一項：依時間順序寫，讀起來是一條故事線 */
+export interface WorkItem {
+  /** 小標籤，例如「AI 應用」 */
+  area: string;
+  title: string;
+  /** 一兩句話：為什麼做、做了什麼 */
+  body: string;
+  /** 具體項目，選填 */
+  points?: string[];
+  /** 成果，會以粗體顯示在最後，選填 */
+  result?: string;
+}
+
+/** 同一家公司內的職位（新的在前） */
+export interface Role {
+  title: string;
   period: string;
-  /** 一到三點重點，建議用「做了什麼 + 規模或結果」 */
-  highlights?: string[];
+  note?: string;
+}
+
+export interface Experience {
+  org: string;
+  period: string;
+  roles: Role[];
 }
 
 export interface Education {
   degree: string;
   school: string;
   period: string;
-  /** 補充說明，例如研究方向 */
   note?: string;
 }
 
 export interface SkillGroup {
   category: string;
   items: string[];
-}
-
-/** 專案示意圖：對應 src/components/figures/ 裡的線條圖 */
-export type FigureName = 'agents' | 'pdf' | 'rag' | 'inference' | 'lakehouse';
-
-export interface Project {
-  title: string;
-  /** 標題下方的小字，例如「AI 應用 · 獨立設計與開發」 */
-  meta: string;
-  description: string;
-  figure: FigureName;
-  /** 重點作品：以淡黃底色標示 */
-  highlight?: boolean;
-  /** 有公開網址時才填 */
-  link?: string;
 }
 
 export interface Publication {
@@ -49,25 +56,31 @@ export interface LocaleContent {
   meta: { title: string; description: string };
   /** 頁面最上方的大名 */
   name: string;
-  /** 自我介紹，每個元素是一段；可以直接寫 HTML，例如 <a href="...">瑞鼎科技</a> */
+  /** 大名旁邊的另一種寫法（例如中文版放英文名），選填 */
+  altName?: string;
+  /** 姓名下方的一行：職稱・公司 */
+  headline: string;
+  /** 自我介紹，每個元素是一段；可以直接寫 HTML */
   intro: string[];
+  stats: Stat[];
+  work: WorkItem[];
   experience: Experience[];
   education: Education[];
   skills: SkillGroup[];
-  projectsLead?: string;
-  projects: Project[];
   publications: Publication[];
   /** 履歷 PDF 路徑（放在 public/ 底下），留空就不顯示 */
   resume?: string;
   ui: {
+    work: string;
     experience: string;
-    skills: string;
     education: string;
-    projects: string;
+    skills: string;
     publications: string;
     resume: string;
     photoAlt: string;
     switchLanguage: string;
+    contact: string;
+    contactText: string;
     lastUpdated: string;
   };
 }

@@ -1,0 +1,41 @@
+---
+/** 區塊外框：寬螢幕時左邊是區塊名稱、右邊是內容，上方一條細線 */
+interface Props {
+  title: string;
+  id?: string;
+}
+
+const { title, id } = Astro.props;
+---
+
+<section class="section" id={id}>
+  <h2 class="label">{title}</h2>
+  <div class="body"><slot /></div>
+</section>
+
+<style>
+  .section {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--line);
+  }
+  .label {
+    font-size: var(--fs-meta);
+    font-weight: 700;
+    color: var(--fg);
+    letter-spacing: 0.02em;
+  }
+  .body {
+    min-width: 0;
+  }
+  @media (min-width: 760px) {
+    .section {
+      grid-template-columns: var(--label-w) minmax(0, 1fr);
+      gap: var(--space-5);
+    }
+    .label {
+      padding-top: 1px;
+    }
+  }
+</style>

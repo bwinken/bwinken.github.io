@@ -1,0 +1,114 @@
+---
+/**
+ * 經歷：每家公司一列；同一家公司有多個職位時，用一條細線把職位串起來，
+ * 看得出升遷過程（新的在上）。
+ */
+import { content, type Locale } from '../data';
+import Section from './Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<Section title={c.ui.experience} id="experience">
+  <ol class="jobs">
+    {
+      c.experience.map((e) =>
+        e.roles.length > 1 ? (
+          <li class="job">
+            <div class="row">
+              <h3 class="org">{e.org}</h3>
+              <span class="period">{e.period}</span>
+            </div>
+            <ol class="roles">
+              {e.roles.map((r) => (
+                <li class="role">
+                  <div class="row">
+                    <span class="role-title">{r.title}</span>
+                    <span class="period">{r.period}</span>
+                  </div>
+                  {r.note && <p class="note">{r.note}</p>}
+                </li>
+              ))}
+            </ol>
+          </li>
+        ) : (
+          <li class="job">
+            <div class="row">
+              <h3 class="org">
+                {e.org}
+                <span class="single-role">{e.roles[0].title}</span>
+              </h3>
+              <span class="period">{e.period}</span>
+            </div>
+            {e.roles[0].note && <p class="note">{e.roles[0].note}</p>}
+          </li>
+        ),
+      )
+    }
+  </ol>
+</Section>
+
+<style>
+  .jobs {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .job {
+    break-inside: avoid;
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+  }
+  .org {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+  .single-role {
+    margin-left: 10px;
+    font-size: var(--fs-body);
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .roles {
+    margin-top: var(--space-2);
+    margin-left: 3px;
+    display: grid;
+    gap: var(--space-3);
+    border-left: 1px solid var(--line);
+  }
+  .role {
+    position: relative;
+    padding-left: 18px;
+  }
+  .role::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0.62em;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1px solid var(--faint);
+  }
+  .role:first-child::before {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .role-title {
+    font-weight: 700;
+  }
+  .note {
+    font-size: var(--fs-meta);
+    color: var(--muted);
+  }
+</style>

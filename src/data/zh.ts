@@ -2,33 +2,69 @@ import type { LocaleContent } from './types';
 
 export const zh: LocaleContent = {
   meta: {
-    title: '馬咏治 Win-Ken Beh｜AI Team Lead',
+    title: '馬咏治 Win-Ken Beh｜AI 團隊負責人',
     description:
-      '瑞鼎科技 AI 團隊負責人，從零組建團隊，負責 AI 應用、地端＋多雲的 in-house 推論服務與 Lakehouse 資料中台。臺大電子所博士。',
+      '瑞鼎科技 AI 團隊負責人。從零組建 AI 團隊，負責公司內部的 AI 應用、推論服務、資料平台與開發流程。臺大電子所博士。',
   },
-  name: 'Win-Ken (Kane) Beh 馬咏治',
+  name: '馬咏治',
+  altName: 'Win-Ken (Kane) Beh',
+  headline: 'AI 團隊負責人・瑞鼎科技',
   intro: [
-    '我在瑞鼎科技帶領 AI 團隊，目前 5 人。團隊是從零開始的，資源、人力和方向都由我一路爭取和決定。我們一開始只做 AI 應用，做著做著發現瓶頸在資料，就把 Lakehouse 資料中台和資料治理建起來；接著瓶頸轉到開發流程，又在部門裡建立了 SDLC。現在我們自建的推論服務（地端加多雲）全公司都在用，每天數百位使用者、十多萬次請求。',
-    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。畢業後轉向 AI，2023 年以高級工程師加入瑞鼎，2025 年起帶領 AI 團隊。',
+    '我在瑞鼎科技帶領 AI 團隊。公司的 AI 是從零開始的，從爭取資源、找人到決定方向，都由我一路推動。現在團隊 5 人，負責公司內部的 AI 應用、推論服務、資料平台與開發流程。',
+    '我習慣先處理眼前最卡的那個問題：一開始做 AI 應用，發現瓶頸在資料，就把資料平台建起來；接著瓶頸轉到開發流程，就在部門裡建立 SDLC。',
   ],
-  experience: [
+  stats: [
+    { value: '5 人', label: 'AI 團隊，從零組建' },
+    { value: '數百人', label: '推論服務每日活躍使用者' },
+    { value: '10 萬+', label: '每日推論請求' },
+    { value: '數十 TB', label: '資料平台規模，起步時為數 GB' },
+  ],
+  work: [
     {
-      role: '副理・AI 團隊負責人',
-      org: '瑞鼎科技',
-      period: '2023.07 – 現在',
-      highlights: [
-        '2023 年以高級工程師加入，2025 年起帶領 AI 團隊；從零組建，目前 5 人',
-        '先做 AI 應用：多 Agent 文件問答、Agentic RAG',
-        '發現瓶頸在資料，建置 Lakehouse 資料中台與資料治理，資料量從數 GB 成長到數十 TB',
-        '接著瓶頸轉到開發流程，在部門建立 SDLC',
-        '自建推論服務（地端＋多雲），全公司使用：日活數百人、每日十多萬次請求，仍在快速成長',
+      area: 'AI 應用',
+      title: '先做出工程師每天用得到的 AI 應用',
+      body: '團隊的第一批成果，是讓工程師能直接用自然語言查詢大量技術文件。',
+      points: [
+        'EDA 工具助理（獨立設計與開發）：多 Agent 文件問答，從約 7 萬頁 EDA 工具文件中找出答案，用於技術支援與除錯。',
+        '大規模文件檢索：自動解析約 10 萬頁含複雜圖表的 PDF，依「釐清問題 → 檢索 → 彙整證據」的流程回答，每個答案都附出處。',
       ],
     },
     {
-      role: '實習生',
+      area: '資料',
+      title: '瓶頸變成資料，就把資料平台建起來',
+      body: '應用做到一定程度，品質開始受限於資料。我建置了公司的資料中台，並建立資料治理機制，讓各項 AI 應用有一致、可靠的資料來源。',
+      result: '資料量從數 GB 成長到數十 TB',
+    },
+    {
+      area: '開發流程',
+      // TODO: 補上 SDLC 的具體內容（例如 code review、CI/CD、評測、上線審核）與帶來的改變
+      title: '瓶頸轉到開發流程，就建立 SDLC',
+      body: '專案變多之後，開發流程成了新的瓶頸。我在部門內建立軟體開發流程（SDLC），讓專案從需求、開發到上線有一致的做法。',
+    },
+    {
+      area: '平台',
+      title: '全公司共用的推論服務',
+      body: '自建模型推論服務，採混合雲架構（地端 GPU 加雲端），公司內部的 AI 應用和同仁都透過它使用模型。',
+      result: '全公司使用，每日數百位活躍使用者、十萬次以上請求，使用量仍在快速成長',
+    },
+  ],
+  experience: [
+    {
+      org: '瑞鼎科技',
+      period: '2023.07 – 現在',
+      roles: [
+        {
+          title: '副理・AI 團隊負責人',
+          period: '2025 – 現在',
+          note: '帶領 5 人 AI 團隊，負責 AI 應用、推論服務、資料平台與開發流程',
+        },
+        { title: '高級工程師', period: '2023.07 – 2025', note: '從零開始開發公司的 AI 應用' },
+      ],
+    },
+    {
       org: '群聯電子',
       period: '2022',
-      highlights: ['AOI 檢測的訓練資料精簡方法'],
+      roles: [{ title: '實習生', period: '2022', note: 'AOI 檢測的訓練資料精簡方法' }],
     },
   ],
   education: [
@@ -41,55 +77,26 @@ export const zh: LocaleContent = {
     { degree: '電機工程學系 學士', school: '國立臺灣大學', period: '2014 – 2018' },
   ],
   skills: [
-    { category: '團隊與流程', items: ['團隊領導', 'AI 團隊 SDLC'] },
-    { category: 'AI 應用', items: ['LLM', 'RAG', '多 Agent 系統', 'PDF 解析'] },
-    { category: '平台', items: ['In-house 推論服務', '地端＋多雲混合架構', 'Docker', 'GPU 管理'] },
-    { category: '資料', items: ['Lakehouse 資料中台', '資料治理', 'Embeddings', '向量資料庫'] },
-    { category: '開發', items: ['Python', 'PyTorch', 'FastAPI'] },
+    { category: '管理', items: ['團隊組建與領導', '技術方向規劃', '開發流程（SDLC）'] },
+    { category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },
+    { category: '平台與資料', items: ['模型推論服務', '混合雲架構', '資料平台', '資料治理', 'GPU 資源管理'] },
+    { category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: '背景', items: ['演算法', 'IC 設計'] },
   ],
-  projectsLead: '我的工作橫跨 AI 應用，以及支撐這些應用的推論服務、資料平台和開發流程。',
-  projects: [
-    {
-      title: 'EDA 工具助理：多 Agent 文件問答系統',
-      meta: 'AI 應用 · 獨立設計與開發',
-      description:
-        '能理解工程師的問題，從約 7 萬頁的 EDA 廠商文件中找出正確答案，提升技術支援與除錯時的首答正確率。',
-      figure: 'agents',
-      highlight: true,
-    },
-    {
-      title: 'In-house 推論服務',
-      meta: '平台',
-      description: '公司內部自建的模型推論服務，同時運行在地端 GPU 與多個雲端上。全公司都在使用，每天數百位使用者、十多萬次請求，使用量仍在快速成長。',
-      figure: 'inference',
-    },
-    {
-      title: 'Lakehouse 資料中台與資料治理',
-      meta: '資料',
-      description: '以 Lakehouse 架構建置資料中台並建立資料治理機制，作為各項 AI 應用的資料基礎。資料量從最初的數 GB 成長到數十 TB。',
-      figure: 'lakehouse',
-    },
-    {
-      title: '大規模文件處理與檢索',
-      meta: 'AI 應用',
-      description:
-        '自動處理約 10 萬頁含複雜圖表的 PDF，再透過「釐清問題 → 檢索 → 彙整證據」的 Agentic RAG 流程，讓每個回答都有出處。',
-      figure: 'rag',
-    },
-  ],
-  // TODO: 從 Google Scholar 補上 11 篇論文；留空時整個區塊不會顯示
+  // TODO: 從 Google Scholar 補上論文；留空時整個區塊不會顯示
   publications: [],
   resume: '',
   ui: {
+    work: '主要工作',
     experience: '經歷',
-    skills: '技能',
     education: '學歷',
-    projects: '專案',
+    skills: '技能',
     publications: '論文',
     resume: '履歷',
     photoAlt: '馬咏治的照片',
     switchLanguage: 'English',
+    contact: '聯絡',
+    contactText: '歡迎透過 Email 與我聯絡。',
     lastUpdated: '最後更新',
   },
 };

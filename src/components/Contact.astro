@@ -1,0 +1,20 @@
+---
+/** 聯絡：直接顯示 Email 地址（一樣由瀏覽器端組出，避免被爬蟲收集） */
+import { content, type Locale } from '../data';
+import EmailLink from './EmailLink.astro';
+import Section from './Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<Section title={c.ui.contact} id="contact">
+  <p>
+    {c.ui.contactText}{' '}
+    <EmailLink label="Email" showAddress />
+  </p>
+</Section>

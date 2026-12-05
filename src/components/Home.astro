@@ -1,10 +1,13 @@
 ---
 /** 首頁：兩種語言共用同一個版面，內容來自 src/data/{zh,en}.ts */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Profile from './Profile.astro';
-import Overview from './Overview.astro';
-import Projects from './Projects.astro';
+import Header from './Header.astro';
+import Work from './Work.astro';
+import Experience from './Experience.astro';
+import Education from './Education.astro';
+import Skills from './Skills.astro';
 import Publications from './Publications.astro';
+import Contact from './Contact.astro';
 import { content, type Locale } from '../data';
 
 interface Props {
@@ -20,19 +23,23 @@ const updated = new Date().toISOString().slice(0, 10);
 <BaseLayout locale={locale}>
   <slot name="head" slot="head" />
   <main class="page">
-    <Profile locale={locale} />
-    <Overview locale={locale} />
-    <Projects locale={locale} />
+    <Header locale={locale} />
+    <Work locale={locale} />
+    <Experience locale={locale} />
+    <Education locale={locale} />
+    <Skills locale={locale} />
     <Publications locale={locale} />
-    <footer class="muted">
-      © {year} {c.name} · {c.ui.lastUpdated} {updated}
+    <Contact locale={locale} />
+    <footer>
+      © {year} {c.altName ?? c.name} · {c.ui.lastUpdated} {updated}
     </footer>
   </main>
 </BaseLayout>
 
 <style>
   footer {
+    padding-top: var(--space-3);
     font-size: var(--fs-small);
-    text-align: center;
+    color: var(--faint);
   }
 </style>

@@ -1,6 +1,7 @@
 ---
 /** 論文列表：publications 為空時整個區塊不顯示 */
 import { content, type Locale } from '../data';
+import Section from './Section.astro';
 
 interface Props {
   locale: Locale;
@@ -12,38 +13,33 @@ const c = content[locale];
 
 {
   c.publications.length > 0 && (
-    <section>
-      <h2 class="section-title">{c.ui.publications}</h2>
+    <Section title={c.ui.publications} id="publications">
       <ol class="pubs">
         {c.publications.map((p) => (
           <li>
             {p.link ? (
-              <a href={p.link} target="_blank" rel="noopener">
+              <a class="title" href={p.link} target="_blank" rel="noopener">
                 {p.title}
               </a>
             ) : (
-              <span>{p.title}</span>
+              <span class="title">{p.title}</span>
             )}
             <div class="muted">{p.authors}</div>
-            <div class="venue">{p.venue}</div>
+            <div class="venue muted">{p.venue}</div>
           </li>
         ))}
       </ol>
-    </section>
+    </Section>
   )
 }
 
 <style>
   .pubs {
-    margin: 0;
-    padding: 0;
-    list-style: none;
     display: grid;
     gap: var(--space-3);
     font-size: var(--fs-meta);
   }
-  .pubs a,
-  .pubs span {
+  .title {
     font-weight: 700;
   }
   .venue {

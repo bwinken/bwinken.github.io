@@ -1,0 +1,176 @@
+---
+/** 頁首：姓名、職稱、連結列、照片（有設定才顯示）、自我介紹、關鍵數字 */
+import { content, locales, shared, type Locale } from '../data';
+import EmailLink from './EmailLink.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const other: Locale = locale === 'zh' ? 'en' : 'zh';
+---
+
+<header class="header">
+  <div class="top">
+    <div class="id">
+      <h1 class="name">
+        {c.name}
+        {c.altName && <span class="alt">{c.altName}</span>}
+      </h1>
+      <p class="headline">{c.headline}</p>
+      <nav class="links" aria-label="Links">
+        <EmailLink label="Email" />
+        {
+          c.resume && (
+            <a href={c.resume} target="_blank" rel="noopener">
+              {c.ui.resume}
+            </a>
+          )
+        }
+        {
+          shared.links.map((l) => (
+            <a href={l.href} target="_blank" rel="noopener me">
+              {l.label}
+            </a>
+          ))
+        }
+        <a class="no-print" href={locales[other].path} hreflang={locales[other].htmlLang} data-lang-switch={other}>
+          {c.ui.switchLanguage}
+        </a>
+      </nav>
+    </div>
+    {shared.avatar && <img class="photo" src={shared.avatar} alt={c.ui.photoAlt} width="112" height="112" />}
+  </div>
+
+  <div class="intro">
+    {c.intro.map((p) => <p set:html={p} />)}
+  </div>
+
+  <dl class="stats">
+    {
+      c.stats.map((s) => (
+        <div class="stat">
+          <dt>{s.label}</dt>
+          <dd>{s.value}</dd>
+        </div>
+      ))
+    }
+  </dl>
+</header>
+
+<script>
+  // 手動切換語言時記住，之後首頁就不會再自動導向
+  document.querySelector('[data-lang-switch]')?.addEventListener('click', (e) => {
+    const lang = (e.currentTarget as HTMLElement).dataset.langSwitch;
+    try {
+      if (lang) localStorage.setItem('lang', lang);
+    } catch {}
+  });
+</script>
+
+<style>
+  .header {
+    display: grid;
+    gap: var(--space-4);
+  }
+  .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+  .name {
+    font-size: var(--fs-name);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 14px;
+  }
+  .alt {
+    font-size: var(--fs-h3);
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0;
+  }
+  .headline {
+    margin-top: var(--space-1);
+    font-size: var(--fs-h3);
+    color: var(--muted);
+  }
+  .links {
+    margin-top: var(--space-3);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    font-size: var(--fs-meta);
+  }
+  .photo {
+    flex: none;
+    width: 112px;
+    height: 112px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  @media (max-width: 559px) {
+    .photo {
+      width: 80px;
+      height: 80px;
+    }
+  }
+
+  .intro {
+    display: grid;
+    gap: var(--space-3);
+    max-width: 680px;
+    font-size: var(--fs-h3);
+    line-height: 1.75;
+  }
+
+  .stats {
+    margin: var(--space-2) 0 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-top: 1px solid var(--line);
+  }
+  @media (min-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+  .stat {
+    display: flex;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    gap: 2px;
+    padding: var(--space-3) var(--space-3) var(--space-3) 0;
+  }
+  .stat + .stat {
+    padding-left: var(--space-3);
+    border-left: 1px solid var(--line);
+  }
+  @media (max-width: 759px) {
+    .stats .stat:nth-child(odd) {
+      padding-left: 0;
+      border-left: 0;
+    }
+    .stats .stat:nth-child(n + 3) {
+      border-top: 1px solid var(--line);
+    }
+  }
+  dd {
+    margin: 0;
+    font-size: var(--fs-stat);
+    font-weight: 700;
+    line-height: 1.3;
+    font-variant-numeric: tabular-nums;
+  }
+  dt {
+    font-size: var(--fs-small);
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>

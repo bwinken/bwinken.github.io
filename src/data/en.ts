@@ -2,33 +2,67 @@ import type { LocaleContent } from './types';
 
 export const en: LocaleContent = {
   meta: {
-    title: 'Win-Ken (Kane) Beh, PhD | AI Team Lead',
+    title: 'Win-Ken (Kane) Beh | AI Team Lead',
     description:
-      'AI team lead at Raydium. Built the team from scratch; owns AI applications, in-house inference across on-prem and multi-cloud, and a lakehouse data platform. PhD, National Taiwan University.',
+      'AI team lead at Raydium. Built the AI team from scratch; owns internal AI applications, the inference service, the data platform and the development process. PhD, National Taiwan University.',
   },
   name: 'Win-Ken (Kane) Beh',
+  headline: 'AI Team Lead · Raydium',
   intro: [
-    'I lead the AI team at Raydium, currently five people. The team started from nothing; I secured the resources and headcount and set the direction. We began by building AI applications, found that data was the bottleneck, and built a lakehouse data platform with data governance. Then the bottleneck moved to how we shipped, so I set up an SDLC for the department. Today our self-hosted inference service, running on-prem and across multiple clouds, is used across the company: several hundred daily users and over 100,000 requests a day.',
-    'I studied Electrical Engineering at National Taiwan University and went straight from my bachelor’s into the PhD program at NTU’s Graduate Institute of Electronics Engineering, researching algorithms, and I have a background in IC design. After graduating I moved into AI, joining Raydium as a Senior Engineer in 2023 and leading its AI team since 2025.',
+    'I lead the AI team at Raydium. AI at the company started from nothing: I made the case for resources, hired the team and set the direction. The team is now five people and owns our internal AI applications, inference service, data platform and development process.',
+    'I tend to work on whatever the tightest bottleneck is. We started with AI applications; when data became the constraint, we built a data platform; when the development process became the constraint, I put an SDLC in place.',
   ],
-  experience: [
+  stats: [
+    { value: '5', label: 'people on the AI team, built from scratch' },
+    { value: 'Hundreds', label: 'daily active users of the inference service' },
+    { value: '100k+', label: 'inference requests per day' },
+    { value: 'Tens of TB', label: 'on the data platform, up from a few GB' },
+  ],
+  work: [
     {
-      role: 'Deputy Manager, AI Team Lead',
-      org: 'Raydium',
-      period: 'Jul 2023 – Present',
-      highlights: [
-        'Joined as a Senior Engineer in 2023; leading the AI team since 2025, built from scratch to five people',
-        'Started with AI applications: multi-agent document QA and agentic RAG',
-        'Found data was the bottleneck; built a lakehouse platform and data governance, growing from a few GB to tens of TB',
-        'When the bottleneck moved to the development process, set up an SDLC for the department',
-        'Self-hosted inference (on-prem + multi-cloud) used company-wide: several hundred daily users, 100k+ requests a day and still growing fast',
+      area: 'AI applications',
+      title: 'Start with AI tools engineers use every day',
+      body: 'The team’s first results let engineers query large volumes of technical documentation in plain language.',
+      points: [
+        'EDA tool assistant (designed and built solo): multi-agent document QA that finds answers in ~70k pages of EDA tool documentation, used for support and troubleshooting.',
+        'Document retrieval at scale: automated parsing of ~100k PDF pages with complex figures and tables, answering through a clarify → retrieve → aggregate-evidence pipeline so every answer cites its sources.',
       ],
     },
     {
-      role: 'Intern',
+      area: 'Data',
+      title: 'When data became the bottleneck, build a data platform',
+      body: 'Past a certain point, application quality was limited by the data. I built the company’s data platform and put data governance in place, so every AI application draws on consistent, reliable data.',
+      result: 'Grew from a few GB to tens of TB',
+    },
+    {
+      area: 'Process',
+      title: 'When the process became the bottleneck, set up an SDLC',
+      body: 'As the number of projects grew, the development process became the next bottleneck. I set up a software development lifecycle (SDLC) for the department so projects go from requirements to production the same way.',
+    },
+    {
+      area: 'Platform',
+      title: 'A company-wide inference service',
+      body: 'A self-hosted model inference service on a hybrid-cloud architecture (on-prem GPUs plus cloud). Internal AI applications and employees reach models through it.',
+      result: 'Used company-wide: hundreds of daily active users and 100k+ requests a day, still growing fast',
+    },
+  ],
+  experience: [
+    {
+      org: 'Raydium Semiconductor',
+      period: 'Jul 2023 – Present',
+      roles: [
+        {
+          title: 'Deputy Manager, AI Team Lead',
+          period: '2025 – Present',
+          note: 'Lead a five-person AI team covering AI applications, inference, the data platform and the development process',
+        },
+        { title: 'Senior Engineer', period: 'Jul 2023 – 2025', note: 'Built the company’s first AI applications from scratch' },
+      ],
+    },
+    {
       org: 'Phison Electronics',
       period: '2022',
-      highlights: ['Training-data reduction for AOI inspection'],
+      roles: [{ title: 'Intern', period: '2022', note: 'Training-data reduction for AOI inspection' }],
     },
   ],
   education: [
@@ -36,61 +70,31 @@ export const en: LocaleContent = {
       degree: 'Ph.D., Electronics Engineering',
       school: 'National Taiwan University',
       period: '2018 – 2023',
-      note: 'Direct PhD (no master’s) · Research: algorithms',
+      note: 'Direct entry from B.S. · Research: algorithms',
     },
     { degree: 'B.S., Electrical Engineering', school: 'National Taiwan University', period: '2014 – 2018' },
   ],
   skills: [
-    { category: 'Team & Process', items: ['Team leadership', 'AI team SDLC'] },
-    { category: 'AI Applications', items: ['LLMs', 'RAG', 'Multi-agent systems', 'PDF parsing'] },
-    { category: 'Platform', items: ['In-house inference', 'Hybrid on-prem + multi-cloud', 'Docker', 'GPU management'] },
-    { category: 'Data', items: ['Lakehouse', 'Data governance', 'Embeddings', 'Vector DBs'] },
-    { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI'] },
+    { category: 'Leadership', items: ['Building and leading teams', 'Technical direction', 'Development process (SDLC)'] },
+    { category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
+    { category: 'Platform & data', items: ['Model inference', 'Hybrid cloud', 'Data platforms', 'Data governance', 'GPU resource management'] },
+    { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: 'Background', items: ['Algorithms', 'IC design'] },
   ],
-  projectsLead:
-    'My work spans AI applications and the inference, data platform and development process that support them.',
-  projects: [
-    {
-      title: 'EDA Tool Assistant: a multi-agent document QA system',
-      meta: 'AI application · designed and built solo',
-      description:
-        'Understands engineers’ questions and finds the right answer in ~70k pages of EDA vendor documentation, improving first-answer accuracy for support and troubleshooting.',
-      figure: 'agents',
-      highlight: true,
-    },
-    {
-      title: 'In-house inference service',
-      meta: 'Platform',
-      description: 'A self-hosted model inference service running on on-prem GPUs and multiple clouds. Used across the company by several hundred people a day, handling over 100,000 requests daily, and usage is still growing fast.',
-      figure: 'inference',
-    },
-    {
-      title: 'Lakehouse data platform and data governance',
-      meta: 'Data',
-      description: 'A lakehouse data platform with data governance in place, serving as the data foundation for our AI applications. Data has grown from a few GB to tens of TB.',
-      figure: 'lakehouse',
-    },
-    {
-      title: 'Document processing and retrieval at scale',
-      meta: 'AI application',
-      description:
-        'Automated processing of ~100k PDF pages with complex figures and tables, followed by a disambiguation → retrieval → evidence-aggregation agentic RAG pipeline so every answer comes with sources.',
-      figure: 'rag',
-    },
-  ],
-  // TODO: add the 11 papers from Google Scholar; the section is hidden while this is empty
+  // TODO: add papers from Google Scholar; the section is hidden while this is empty
   publications: [],
   resume: '',
   ui: {
+    work: 'Selected work',
     experience: 'Experience',
-    skills: 'Skills',
     education: 'Education',
-    projects: 'Projects',
+    skills: 'Skills',
     publications: 'Publications',
     resume: 'CV',
     photoAlt: 'Photo of Win-Ken Beh',
     switchLanguage: '中文',
+    contact: 'Contact',
+    contactText: 'The best way to reach me is by email.',
     lastUpdated: 'Last updated',
   },
 };

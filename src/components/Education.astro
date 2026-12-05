@@ -1,0 +1,62 @@
+---
+/** 學歷 */
+import { content, type Locale } from '../data';
+import Section from './Section.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+---
+
+<Section title={c.ui.education} id="education">
+  <ol class="edu">
+    {
+      c.education.map((e) => (
+        <li>
+          <div class="row">
+            <h3 class="degree">
+              <span class="nowrap">{e.degree}</span>
+              <span class="school">{e.school}</span>
+            </h3>
+            <span class="period">{e.period}</span>
+          </div>
+          {e.note && <p class="note">{e.note}</p>}
+        </li>
+      ))
+    }
+  </ol>
+</Section>
+
+<style>
+  .edu {
+    display: grid;
+    gap: var(--space-3);
+  }
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 0 var(--space-3);
+  }
+  .degree {
+    font-size: var(--fs-body);
+    font-weight: 700;
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  .school {
+    margin-left: 10px;
+    white-space: nowrap;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .note {
+    font-size: var(--fs-meta);
+    color: var(--muted);
+  }
+</style>
