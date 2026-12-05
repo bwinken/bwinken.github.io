@@ -8,8 +8,15 @@ export const en: LocaleContent = {
   },
   name: 'Win-Ken (Kane) Beh',
   headline: 'AI Team Lead, Raydium',
-  summary:
-    'Background in IC design: hands-on with front-end design and familiar with the back-end flow. Now responsible for internal AI applications, model inference and the data platform. B.S. and direct-entry PhD from National Taiwan University.',
+  statement:
+    'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at Raydium, responsible for internal AI applications, model inference and the data platform.',
+  scaleTitle: 'From nothing to company-wide.',
+  highlights: [
+    { value: '5', label: 'people on the AI team, built from scratch' },
+    { value: 'Hundreds', label: 'of people use our inference service every day' },
+    { value: '100k+', label: 'inference requests a day' },
+    { value: 'Tens of TB', label: 'on the data platform, up from a few GB' },
+  ],
   experience: [
     {
       org: 'Raydium Semiconductor',
@@ -61,6 +68,8 @@ export const en: LocaleContent = {
     skills: 'Skills',
     publications: 'Publications',
     contact: 'Contact',
+    contactLead: 'I’d be glad to hear from you.',
+    scrollHint: 'Scroll',
     emailMe: 'Email',
     copyEmail: 'Copy email',
     copied: 'Email copied',

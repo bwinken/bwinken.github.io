@@ -1,9 +1,9 @@
 ---
-/** 聯絡：Email（由瀏覽器端組出）、複製按鈕、其他連結 */
+/** 聯絡：置中的大標題、Email 與按鈕 */
 import { content, shared, type Locale } from '../data';
 import EmailLink from './EmailLink.astro';
 import CopyEmail from './CopyEmail.astro';
-import Section from './Section.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -13,58 +13,50 @@ const { locale } = Astro.props;
 const c = content[locale];
 ---
 
-<Section title={c.ui.contact} id="contact">
-  <dl class="contact">
-    <div class="row">
-      <dt>Email</dt>
-      <dd>
-        <EmailLink showAddress />
-        <CopyEmail locale={locale} class="copy btn-text no-print" />
-      </dd>
+<section class="block block-alt contact" id="contact">
+  <div class="container">
+    <h2 class="big-title reveal">{c.ui.contact}</h2>
+    <p class="lead reveal">{c.ui.contactLead}</p>
+    <p class="email reveal"><EmailLink showAddress /></p>
+    <div class="buttons reveal no-print">
+      <CopyEmail locale={locale} class="btn-outlined" />
+      {
+        shared.links.map((l) => (
+          <a class="btn btn-outlined interactive" href={l.href} target="_blank" rel="noopener me">
+            {l.label}
+            <Icon name="arrow_outward" class="trail" />
+          </a>
+        ))
+      }
     </div>
-    {
-      shared.links.map((l) => (
-        <div class="row">
-          <dt>{l.label}</dt>
-          <dd>
-            <a href={l.href} target="_blank" rel="noopener me">
-              {l.href.replace(/^https?:\/\/(www\.)?/, '')}
-            </a>
-          </dd>
-        </div>
-      ))
-    }
-  </dl>
-</Section>
+  </div>
+</section>
 
 <style>
   .contact {
-    margin: 0;
-    display: grid;
-    gap: 8px;
+    text-align: center;
   }
-  .row {
-    display: grid;
+  .contact :global(.big-title) {
+    margin-bottom: 16px;
   }
-  @media (min-width: 560px) {
-    .row {
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 16px;
-    }
-  }
-  dt {
+  .lead {
+    font-size: clamp(18px, 2vw, 22px);
     color: var(--on-surface-variant);
   }
-  dd {
-    margin: 0;
+  .email {
+    margin-top: 28px;
+    font-size: clamp(24px, 4vw, 44px);
+    font-weight: 500;
+    word-break: break-all;
+  }
+  .buttons {
+    margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 4px 12px;
+    justify-content: center;
+    gap: 10px;
   }
-  dd :global(.copy) {
-    height: 32px;
-    padding: 0 14px;
-    font-size: var(--label-m);
+  .buttons :global(.trail) {
+    margin: 0 -6px 0 0;
   }
 </style>

@@ -1,5 +1,7 @@
 ---
-/** 頁首：姓名、職稱、簡介、按鈕；有設定大頭照才顯示照片 */
+/**
+ * 開場：滿版，只放姓名、職稱與按鈕；往下捲動時整塊會縮小淡出（src/scripts/ui.ts）。
+ */
 import { content, shared, type Locale } from '../data';
 import EmailLink from './EmailLink.astro';
 import CopyEmail from './CopyEmail.astro';
@@ -14,19 +16,16 @@ const c = content[locale];
 ---
 
 <section class="hero" id="top">
-  <div class="text">
-    <h1 class="name">
-      {c.name}
-      {c.altName && <span class="alt">{c.altName}</span>}
-    </h1>
+  <div class="inner container" data-hero>
+    {shared.avatar && <img class="photo" src={shared.avatar} alt={c.ui.photoAlt} width="120" height="120" />}
     <p class="headline">{c.headline}</p>
-    <p class="summary">{c.summary}</p>
+    <h1 class="name">{c.name}</h1>
+    {c.altName && <p class="alt">{c.altName}</p>}
     <div class="buttons">
       <EmailLink class="btn btn-filled interactive">
         <Icon name="mail" />
         {c.ui.emailMe}
       </EmailLink>
-      <CopyEmail locale={locale} class="btn-outlined no-print" />
       {
         c.resume && (
           <a class="btn btn-outlined interactive" href={c.resume} target="_blank" rel="noopener">
@@ -45,64 +44,87 @@ const c = content[locale];
       }
     </div>
   </div>
-  {shared.avatar && <img class="photo" src={shared.avatar} alt={c.ui.photoAlt} width="128" height="128" />}
+  <a class="cue no-print" href="#intro" data-hero-cue aria-label={c.ui.scrollHint}>
+    <span>{c.ui.scrollHint}</span>
+    <Icon name="keyboard_arrow_down" />
+  </a>
 </section>
 
 <style>
   .hero {
+    position: relative;
+    min-height: calc(100svh - var(--bar-h));
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 48px 0 96px;
+  }
+  .inner {
     display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 32px;
-    padding: 24px 0 8px;
+    flex-direction: column;
+    align-items: center;
+    will-change: transform, opacity;
   }
-  @media (min-width: 760px) {
-    .hero {
-      padding: 56px 0 16px;
-    }
-  }
-  .name {
-    font-size: 40px;
-    font-weight: 400;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    column-gap: 16px;
-    line-height: 1.2;
-  }
-  .alt {
-    font-size: var(--title-l);
-    color: var(--on-surface-variant);
+  .photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 28px;
   }
   .headline {
-    margin-top: 12px;
-    font-size: 18px;
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--primary);
+    font-weight: 500;
   }
-  .summary {
-    margin-top: 4px;
-    max-width: 680px;
+  .name {
+    margin-top: 12px;
+    font-size: clamp(52px, 10vw, 112px);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+  }
+  :global(html[lang^='zh']) .name {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .alt {
+    margin-top: 16px;
+    font-size: clamp(18px, 2.4vw, 26px);
     color: var(--on-surface-variant);
   }
   .buttons {
-    margin-top: 28px;
+    margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
+    justify-content: center;
+    gap: 10px;
   }
   .buttons :global(.trail) {
     margin: 0 -6px 0 0;
   }
-  .photo {
-    flex: none;
-    width: 128px;
-    height: 128px;
-    border-radius: 50%;
-    object-fit: cover;
+  .cue {
+    position: absolute;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: var(--label-m);
+    color: var(--on-surface-variant);
+    text-decoration: none !important;
   }
-  @media (max-width: 559px) {
-    .photo {
-      width: 88px;
-      height: 88px;
+  .cue :global(.icon) {
+    animation: nudge 2s var(--ease) infinite;
+  }
+  @keyframes nudge {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(6px);
     }
   }
 </style>

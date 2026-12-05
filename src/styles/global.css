@@ -2,9 +2,10 @@
  * 設計框架：Google Material Design 3
  * - 色彩採 Google 藍為主色的 M3 色票；淺色／深色兩組，預設跟隨系統，可用右上角按鈕切換
  * - 字體：Google Sans（自架）＋中文系統黑體
- * - 版面以文字為主：不用卡片牆、數字看板、裝飾圖示，只有功能性的按鈕才用圖示
- * - 元件：膠囊按鈕、頂部導覽列與分頁指示條、snackbar
- * - 互動：按鈕水波紋（ripple）、hover 狀態層、導覽列跟著捲動位置切換
+ * - 版面採捲動敘事（類似 Apple 產品頁）：每個區塊滿版、大標題，捲動到才浮現；
+ *   開場會隨捲動縮小淡出，介紹文字逐字亮起，經歷左欄固定、右欄逐條出現
+ * - 不用卡片牆、裝飾圖示；圖示只用在按鈕上
+ * - 互動：按鈕水波紋（ripple）、hover 狀態層、導覽列跟著捲動位置切換、深淺色切換
  * - 使用者若設定「減少動態效果」，動畫一律關閉
  */
 :root {
@@ -47,13 +48,22 @@
   --r-xl: 28px;
   --r-full: 999px;
 
-  --maxw: 880px;
+  --maxw: 1080px;
   --bar-h: 64px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  /* 捲動出現時用的緩動，起步快、收尾慢 */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 /* 深色色票：系統是深色且沒有手動選淺色，或手動選了深色 */
+/* 窄螢幕的頂部列有兩行（名字＋分頁），高度不同 */
+@media (max-width: 859px) {
+  :root {
+    --bar-h: 108px;
+  }
+}
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     --primary: #a8c7fa;
@@ -154,18 +164,35 @@ ul {
   list-style: none;
 }
 
-.page {
+/* ---------- 版面：每個區塊滿版，內容放在 .container ---------- */
+.container {
   max-width: var(--maxw);
   margin: 0 auto;
-  padding: 24px 16px 48px;
-  display: grid;
-  gap: 48px;
+  padding: 0 20px;
 }
 @media (min-width: 760px) {
-  .page {
-    padding: 32px 24px 64px;
-    gap: 64px;
+  .container {
+    padding: 0 32px;
   }
+}
+.block {
+  padding: 18vh 0;
+}
+.block-alt {
+  background: var(--surface-container);
+}
+
+/* 區塊大標題 */
+.big-title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin-bottom: clamp(40px, 8vh, 80px);
+}
+html[lang^='zh'] .big-title {
+  font-weight: 700;
+  letter-spacing: 0.02em;
 }
 
 /* ---------- 圖示 ---------- */
@@ -279,6 +306,20 @@ html[lang^='zh'] :is(.org, .school) {
   color: var(--on-surface-variant);
 }
 
+/* ---------- 捲動到才出現（只有 JS 啟用時才先隱藏） ---------- */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(48px);
+  transition:
+    opacity 1s var(--ease-out),
+    transform 1.2s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+}
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -288,6 +329,10 @@ html[lang^='zh'] :is(.org, .school) {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -304,5 +349,12 @@ html[lang^='zh'] :is(.org, .school) {
   }
   .no-print {
     display: none !important;
+  }
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .block {
+    padding: 24px 0;
   }
 }

@@ -13,10 +13,10 @@ const c = content[locale];
 
 {
   c.publications.length > 0 && (
-    <Section title={c.ui.publications} id="publications">
+    <Section title={c.ui.publications} id="publications" alt>
       <ol class="pubs">
         {c.publications.map((p) => (
-          <li>
+          <li class="reveal">
             {p.link ? (
               <a href={p.link} target="_blank" rel="noopener">
                 {p.title}
@@ -38,7 +38,8 @@ const c = content[locale];
 <style>
   .pubs {
     display: grid;
-    gap: 14px;
+    gap: 24px;
+    font-size: 18px;
   }
   .meta {
     font-size: var(--body-m);

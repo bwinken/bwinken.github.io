@@ -55,7 +55,9 @@ const tabs = (['experience', 'education', 'skills', 'contact'] as const).map((id
       box-shadow 0.2s var(--ease);
   }
   .topbar[data-scrolled] {
-    background: var(--surface-container);
+    background: color-mix(in srgb, var(--bg) 78%, transparent);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    backdrop-filter: saturate(180%) blur(20px);
     box-shadow: 0 1px 0 var(--outline-variant);
   }
   .inner {

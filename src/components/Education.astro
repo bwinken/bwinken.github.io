@@ -11,15 +11,13 @@ const { locale } = Astro.props;
 const c = content[locale];
 ---
 
-<Section title={c.ui.education} id="education">
+<Section title={c.ui.education} id="education" alt>
   <ol class="edu">
     {
-      c.education.map((e) => (
-        <li>
-          <div class="line">
-            <h3 class="school">{e.school}</h3>
-            <span class="period">{e.period}</span>
-          </div>
+      c.education.map((e, i) => (
+        <li class="row reveal" style={`--d:${i * 120}ms`}>
+          <p class="period">{e.period}</p>
+          <h3 class="school">{e.school}</h3>
           <p class="degree">{e.degree}</p>
           {e.note && <p class="note">{e.note}</p>}
         </li>
@@ -31,26 +29,29 @@ const c = content[locale];
 <style>
   .edu {
     display: grid;
-    gap: 20px;
+    gap: 48px;
   }
-  .line {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0 16px;
-  }
-  .school {
-    font-size: 18px;
-    font-weight: 500;
+  @media (min-width: 760px) {
+    .edu {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
   }
   .period {
     font-size: var(--body-m);
     color: var(--on-surface-variant);
     font-variant-numeric: tabular-nums;
   }
+  .school {
+    margin-top: 8px;
+    font-size: clamp(24px, 2.6vw, 30px);
+    font-weight: 500;
+  }
+  .degree {
+    margin-top: 4px;
+    font-size: 18px;
+  }
   .note {
-    font-size: var(--body-m);
+    margin-top: 4px;
     color: var(--on-surface-variant);
   }
 </style>

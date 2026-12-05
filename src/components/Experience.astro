@@ -1,5 +1,7 @@
 ---
-/** 經歷：公司、期間、職位（同公司多個職位依序列出）、條列重點 */
+/**
+ * 經歷：寬螢幕時左欄（公司、職位、期間）固定不動，右欄的重點隨捲動一條條浮現。
+ */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
 
@@ -16,21 +18,21 @@ const c = content[locale];
     {
       c.experience.map((e) => (
         <li class="job">
-          <div class="line">
+          <div class="meta reveal">
             <h3 class="org">{e.org}</h3>
-            <span class="period">{e.period}</span>
+            <p class="period">{e.period}</p>
+            <ul class="roles">
+              {e.roles.map((r) => (
+                <li>
+                  <span class="role">{r.title}</span>
+                  {e.roles.length > 1 && <span class="period">{r.period}</span>}
+                </li>
+              ))}
+            </ul>
           </div>
-          <ul class="roles">
-            {e.roles.map((r) => (
-              <li>
-                <span class="role">{r.title}</span>
-                {e.roles.length > 1 && <span class="role-period">{r.period}</span>}
-              </li>
-            ))}
-          </ul>
           <ul class="points">
             {e.points.map((p) => (
-              <li>{p}</li>
+              <li class="reveal">{p}</li>
             ))}
           </ul>
         </li>
@@ -42,50 +44,55 @@ const c = content[locale];
 <style>
   .jobs {
     display: grid;
-    gap: 36px;
+    gap: clamp(72px, 14vh, 140px);
   }
   .job {
-    break-inside: avoid;
+    display: grid;
+    gap: 32px;
   }
-  .line {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 0 16px;
+  @media (min-width: 860px) {
+    .job {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+      gap: 64px;
+      align-items: start;
+    }
+    .meta {
+      position: sticky;
+      top: calc(var(--bar-h) + 48px);
+    }
   }
   .org {
-    font-size: 18px;
+    font-size: clamp(26px, 3vw, 34px);
     font-weight: 500;
   }
-  .period,
-  .role-period {
+  .period {
+    margin-top: 4px;
     font-size: var(--body-m);
     color: var(--on-surface-variant);
     font-variant-numeric: tabular-nums;
-    white-space: nowrap;
   }
   .roles {
-    margin-top: 2px;
+    margin-top: 20px;
     display: grid;
-  }
-  .roles li {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: 0 12px;
+    gap: 10px;
   }
   .role {
-    color: var(--on-surface);
+    display: block;
+    font-size: 17px;
+  }
+  .roles .period {
+    margin-top: 0;
   }
   .points {
-    margin-top: 12px;
-    padding-left: 1.2em;
-    list-style: disc;
     display: grid;
-    gap: 6px;
   }
-  .points li::marker {
-    color: var(--outline);
+  .points li {
+    padding: 22px 0;
+    font-size: clamp(17px, 1.7vw, 20px);
+    line-height: 1.6;
+    border-top: 1px solid var(--outline-variant);
+  }
+  .points li:last-child {
+    border-bottom: 1px solid var(--outline-variant);
   }
 </style>

@@ -1,26 +1,17 @@
 ---
-/** 區塊：上方細線＋標題＋內容 */
+/** 滿版區塊：大標題捲動到才浮現；alt=true 用淺灰底與前後區塊區隔 */
 interface Props {
   title: string;
   id?: string;
+  alt?: boolean;
 }
 
-const { title, id } = Astro.props;
+const { title, id, alt = false } = Astro.props;
 ---
 
-<section class="section" id={id}>
-  <h2 class="section-title">{title}</h2>
-  <slot />
+<section class:list={['block', { 'block-alt': alt }]} id={id}>
+  <div class="container">
+    <h2 class="big-title reveal">{title}</h2>
+    <slot />
+  </div>
 </section>
-
-<style>
-  .section {
-    padding-top: 32px;
-    border-top: 1px solid var(--outline-variant);
-  }
-  .section-title {
-    margin-bottom: 20px;
-    font-size: var(--title-l);
-    font-weight: 400;
-  }
-</style>

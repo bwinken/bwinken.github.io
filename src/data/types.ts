@@ -1,7 +1,21 @@
 export type Locale = 'zh' | 'en';
 
 /** 可用的圖示名稱，對應 src/components/Icon.astro（Material Symbols Rounded） */
-export type IconName = 'mail' | 'content_copy' | 'dark_mode' | 'light_mode' | 'translate' | 'description' | 'arrow_outward';
+export type IconName =
+  | 'mail'
+  | 'content_copy'
+  | 'dark_mode'
+  | 'light_mode'
+  | 'translate'
+  | 'description'
+  | 'arrow_outward'
+  | 'keyboard_arrow_down';
+
+/** 「規模」區塊的大數字 */
+export interface Highlight {
+  value: string;
+  label: string;
+}
 
 /** 同一家公司內的職位（新的在前） */
 export interface Role {
@@ -45,8 +59,11 @@ export interface LocaleContent {
   altName?: string;
   /** 姓名下方的一行 */
   headline: string;
-  /** 一兩句簡介 */
-  summary: string;
+  /** 開場後的一段話，捲動時會逐字亮起 */
+  statement: string;
+  /** 「規模」區塊的標題與大數字 */
+  scaleTitle: string;
+  highlights: Highlight[];
   experience: Experience[];
   education: Education[];
   skills: SkillGroup[];
@@ -60,6 +77,8 @@ export interface LocaleContent {
     skills: string;
     publications: string;
     contact: string;
+    contactLead: string;
+    scrollHint: string;
     emailMe: string;
     copyEmail: string;
     copied: string;

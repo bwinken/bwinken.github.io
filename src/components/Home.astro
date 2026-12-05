@@ -3,6 +3,8 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopBar from './TopBar.astro';
 import Hero from './Hero.astro';
+import Statement from './Statement.astro';
+import Scale from './Scale.astro';
 import Experience from './Experience.astro';
 import Education from './Education.astro';
 import Skills from './Skills.astro';
@@ -23,17 +25,19 @@ const updated = new Date().toISOString().slice(0, 10);
 <BaseLayout locale={locale}>
   <slot name="head" slot="head" />
   <TopBar locale={locale} />
-  <main class="page">
+  <main>
     <Hero locale={locale} />
+    <Statement locale={locale} />
+    <Scale locale={locale} />
     <Experience locale={locale} />
     <Education locale={locale} />
     <Skills locale={locale} />
     <Publications locale={locale} />
     <Contact locale={locale} />
-    <footer>
-      © {year} {c.altName ?? c.name} · {c.ui.lastUpdated} {updated}
-    </footer>
   </main>
+  <footer class="container">
+    © {year} {c.altName ?? c.name} · {c.ui.lastUpdated} {updated}
+  </footer>
   <div class="snackbar" role="status" aria-live="polite" data-snackbar></div>
 </BaseLayout>
 
@@ -43,7 +47,9 @@ const updated = new Date().toISOString().slice(0, 10);
 
 <style>
   footer {
-    margin-top: -16px;
+    padding-top: 24px;
+    padding-bottom: 32px;
+    text-align: center;
     font-size: var(--label-m);
     color: var(--on-surface-variant);
   }

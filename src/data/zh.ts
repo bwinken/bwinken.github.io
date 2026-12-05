@@ -8,7 +8,15 @@ export const zh: LocaleContent = {
   name: '馬咏治',
   altName: 'Win-Ken (Kane) Beh',
   headline: '瑞鼎科技 AI 團隊負責人',
-  summary: '具 IC 設計背景，熟悉前端設計、了解後端流程；目前負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電機學士，逕讀臺大電子所博士。',
+  statement:
+    '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在瑞鼎科技帶領 AI 團隊，負責公司內部的 AI 應用、模型推論服務與資料平台。',
+  scaleTitle: '從零開始，到全公司都在用。',
+  highlights: [
+    { value: '5 人', label: 'AI 團隊，從零組建' },
+    { value: '數百人', label: '每天使用自建的推論服務' },
+    { value: '10 萬+', label: '每日推論請求' },
+    { value: '數十 TB', label: '資料平台規模，從數 GB 起步' },
+  ],
   experience: [
     {
       org: '瑞鼎科技',
@@ -61,6 +69,8 @@ export const zh: LocaleContent = {
     skills: '技能',
     publications: '論文',
     contact: '聯絡',
+    contactLead: '歡迎來信聊聊。',
+    scrollHint: '往下捲動',
     emailMe: '寄信',
     copyEmail: '複製 Email',
     copied: '已複製 Email',

@@ -1,0 +1,65 @@
+---
+/**
+ * 介紹段落：區塊比畫面高，文字固定在畫面中央；
+ * 往下捲動時文字由淺到深逐字亮起（中文逐字、英文逐詞，邏輯在 src/scripts/ui.ts）。
+ */
+import { content, type Locale } from '../data';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const pieces = locale === 'zh' ? [...c.statement] : c.statement.split(/(\s+)/);
+---
+
+<section class="statement" id="intro" data-statement>
+  <div class="sticky">
+    <p class="text container" aria-label={c.statement}>
+      {pieces.map((p) => (/^\s+$/.test(p) ? p : <span aria-hidden="true">{p}</span>))}
+    </p>
+  </div>
+</section>
+
+<style>
+  .statement {
+    height: 220vh;
+  }
+  .sticky {
+    position: sticky;
+    top: var(--bar-h);
+    height: calc(100svh - var(--bar-h));
+    display: grid;
+    align-items: center;
+  }
+  .text {
+    font-size: clamp(28px, 4.4vw, 52px);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: -0.005em;
+  }
+  :global(html[lang^='zh']) .text {
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    line-height: 1.55;
+  }
+  .text span {
+    transition: color 0.25s linear;
+  }
+  :global(.js) .text span {
+    color: var(--outline-variant);
+  }
+  :global(.js) .text span:global(.on) {
+    color: var(--on-surface);
+  }
+  @media print {
+    .statement {
+      height: auto;
+    }
+    .sticky {
+      position: static;
+      height: auto;
+    }
+  }
+</style>

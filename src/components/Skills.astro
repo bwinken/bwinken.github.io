@@ -1,5 +1,5 @@
 ---
-/** 技能：每類一行 */
+/** 技能：每類一列，捲動時依序浮現 */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
 
@@ -16,7 +16,7 @@ const sep = locale === 'zh' ? '、' : ', ';
   <dl class="skills">
     {
       c.skills.map((g) => (
-        <div class="row">
+        <div class="row reveal">
           <dt>{g.category}</dt>
           <dd>{g.items.join(sep)}</dd>
         </div>
@@ -29,21 +29,29 @@ const sep = locale === 'zh' ? '、' : ', ';
   .skills {
     margin: 0;
     display: grid;
-    gap: 8px;
   }
   .row {
     display: grid;
+    gap: 6px;
+    padding: 24px 0;
+    border-top: 1px solid var(--outline-variant);
   }
-  @media (min-width: 560px) {
+  .row:last-child {
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  @media (min-width: 760px) {
     .row {
-      grid-template-columns: 140px minmax(0, 1fr);
-      gap: 16px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+      gap: 64px;
+      align-items: baseline;
     }
   }
   dt {
+    font-size: var(--body-l);
     color: var(--on-surface-variant);
   }
   dd {
     margin: 0;
+    font-size: clamp(18px, 2vw, 22px);
   }
 </style>

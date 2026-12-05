@@ -4,6 +4,7 @@
  * - 深色／淺色模式切換（記在 localStorage）
  * - 複製 Email ＋ 底部提示
  * - 導覽列：捲動後加底色，分頁跟著目前區塊亮起
+ * - 捲動敘事：開場縮小淡出、介紹文字逐字亮起、各區塊捲到才浮現
  * 使用者設定「減少動態效果」時，動畫都會略過。
  */
 const root = document.documentElement;
@@ -66,6 +67,52 @@ document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((btn) =>
   }),
 );
 
+/* ---------- 捲動到才浮現 ---------- */
+const revealObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    }
+  },
+  { rootMargin: '0px 0px -12% 0px' },
+);
+document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+/* ---------- 開場：捲動時縮小淡出 ---------- */
+const hero = document.querySelector<HTMLElement>('[data-hero]');
+const heroCue = document.querySelector<HTMLElement>('[data-hero-cue]');
+function updateHero() {
+  if (!hero || reduceMotion) return;
+  const p = Math.min(Math.max(window.scrollY / (window.innerHeight * 0.7), 0), 1);
+  hero.style.opacity = String(1 - p);
+  hero.style.transform = `translateY(${p * -40}px) scale(${1 - p * 0.08})`;
+  if (heroCue) heroCue.style.opacity = String(Math.max(1 - p * 3, 0));
+}
+
+/* ---------- 介紹文字：依捲動進度逐字亮起 ---------- */
+const statement = document.querySelector<HTMLElement>('[data-statement]');
+const statementChars = statement ? [...statement.querySelectorAll<HTMLElement>('span')] : [];
+let litCount = -1;
+function updateStatement() {
+  if (!statement || !statementChars.length) return;
+  if (reduceMotion) {
+    if (litCount !== statementChars.length) statementChars.forEach((c) => c.classList.add('on'));
+    litCount = statementChars.length;
+    return;
+  }
+  const rect = statement.getBoundingClientRect();
+  const travel = rect.height - window.innerHeight;
+  // 文字開始固定後才計算；最後保留一點距離讓整段停在全亮
+  const p = Math.min(Math.max(-rect.top / (travel * 0.8), 0), 1);
+  const count = Math.round(p * statementChars.length);
+  if (count === litCount) return;
+  statementChars.forEach((c, i) => c.classList.toggle('on', i < count));
+  litCount = count;
+}
+
 /* ---------- 導覽列 ---------- */
 const topbar = document.querySelector<HTMLElement>('[data-topbar]');
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
@@ -91,8 +138,12 @@ window.addEventListener(
     requestAnimationFrame(() => {
       navQueued = false;
       updateNav();
+      updateHero();
+      updateStatement();
     });
   },
   { passive: true },
 );
 updateNav();
+updateHero();
+updateStatement();
