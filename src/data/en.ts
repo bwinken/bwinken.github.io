@@ -22,7 +22,8 @@ export const en: LocaleContent = {
       org: 'Raydium Semiconductor',
       period: 'Jul 2023 – Present',
       roles: [
-        { title: 'Deputy Manager, AI Team Lead', period: '2025 – Present' },
+        { title: 'Deputy Manager, AI Team Lead', period: '2026 – Present' },
+        { title: 'Senior Engineer, AI Team Lead', period: '2025 – 2026' },
         { title: 'Senior Engineer', period: 'Jul 2023 – 2025' },
       ],
       groups: [

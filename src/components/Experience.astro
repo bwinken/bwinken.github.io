@@ -2,7 +2,7 @@
 /**
  * 經歷：時間軸版面。
  * - 每家公司一個大圓點，每組重點（團隊、平台與流程…）一個小圓點，用一條線串起來
- * - 往下捲時線會從上往下填色，經過的圓點跟著亮起（src/scripts/ui.ts 的 updateTimeline）
+ * - 往下捲時線會從上往下填色，經過的圓點和重點逐一亮起（src/scripts/ui.ts 的 updateTimeline）
  * - 寬螢幕：左欄（公司、職位、期間）固定不動，時間軸在右欄左側；窄螢幕：時間軸在整段左側
  */
 import { content, type Locale } from '../data';
@@ -230,11 +230,28 @@ const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g);
   .points strong {
     font-weight: 600;
   }
+  /* 捲動時逐條亮起：還沒讀到的先淡掉，讀到後轉成正常字色，數字變藍 */
+  :global(.js) .points li {
+    color: var(--outline);
+    transition: color 0.5s var(--ease);
+  }
+  :global(.js) .points strong {
+    transition: color 0.5s var(--ease);
+  }
+  :global(.js) .points li:global(.lit) {
+    color: var(--on-surface);
+  }
+  :global(.js) .points li:global(.lit) strong {
+    color: var(--primary);
+  }
 
   @media print {
     .jobs::after,
     .dot {
       display: none;
+    }
+    :global(.js) .points li {
+      color: inherit;
     }
   }
 </style>

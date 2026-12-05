@@ -113,9 +113,10 @@ function updateStatement() {
   litCount = count;
 }
 
-/* ---------- 經歷時間軸：線隨捲動填色，經過的圓點亮起 ---------- */
+/* ---------- 經歷時間軸：線隨捲動填色，經過的圓點和重點逐一亮起 ---------- */
 const timeline = document.querySelector<HTMLElement>('[data-timeline]');
-const timelineDots = timeline ? [...timeline.querySelectorAll<HTMLElement>('.dot')] : [];
+// 圓點和每一條重點
+const timelineItems = timeline ? [...timeline.querySelectorAll<HTMLElement>('.dot, .points li')] : [];
 function updateTimeline() {
   if (!timeline) return;
   const rect = timeline.getBoundingClientRect();
@@ -123,8 +124,9 @@ function updateTimeline() {
   const line = window.innerHeight * 0.6;
   const fill = reduceMotion ? rect.height : Math.min(Math.max(line - rect.top, 0), rect.height);
   timeline.style.setProperty('--fill', `${fill}px`);
-  for (const dot of timelineDots) {
-    dot.classList.toggle('lit', reduceMotion || dot.getBoundingClientRect().top < line);
+  for (const item of timelineItems) {
+    const r = item.getBoundingClientRect();
+    item.classList.toggle('lit', reduceMotion || r.top + Math.min(r.height / 2, 16) < line);
   }
 }
 

@@ -22,7 +22,8 @@ export const zh: LocaleContent = {
       org: '瑞鼎科技',
       period: '2023.07 – 現在',
       roles: [
-        { title: '副理・AI 團隊負責人', period: '2025 – 現在' },
+        { title: '副理・AI 團隊負責人', period: '2026 – 現在' },
+        { title: '高級工程師・AI 團隊負責人', period: '2025 – 2026' },
         { title: '高級工程師', period: '2023.07 – 2025' },
       ],
       groups: [
