@@ -9,10 +9,16 @@ export type IconName =
   | 'translate'
   | 'description'
   | 'arrow_outward'
-  | 'keyboard_arrow_down';
+  | 'keyboard_arrow_down'
+  | 'group'
+  | 'domain'
+  | 'monitoring'
+  | 'database';
 
 /** 「規模」區塊的大數字 */
 export interface Highlight {
+  /** 數字上方的小圖示 */
+  icon: IconName;
   value: string;
   label: string;
 }

@@ -1,6 +1,7 @@
 ---
 /** 規模：大數字一個接一個浮現 */
 import { content, type Locale } from '../data';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -19,6 +20,9 @@ const c = content[locale];
           <div class="item reveal" style={`--d:${(i % 2) * 120}ms`}>
             <dt>{h.label}</dt>
             <dd>{h.value}</dd>
+            <span class="badge">
+              <Icon name={h.icon} />
+            </span>
           </div>
         ))
       }
@@ -41,6 +45,21 @@ const c = content[locale];
     display: flex;
     flex-direction: column-reverse;
     justify-content: flex-end;
+  }
+  .badge {
+    display: inline-grid;
+    place-items: center;
+    align-self: flex-start;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 24px;
+    border-radius: var(--r-l);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .badge :global(.icon) {
+    width: 30px;
+    height: 30px;
   }
   dd {
     margin: 0;

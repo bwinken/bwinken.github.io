@@ -12,10 +12,10 @@ export const en: LocaleContent = {
     'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at an IC design company, responsible for internal AI applications, model inference and the data platform.',
   scaleTitle: 'From nothing to company-wide.',
   highlights: [
-    { value: '5', label: 'people on the AI team, built from scratch' },
-    { value: 'Hundreds', label: 'of people use our inference service every day' },
-    { value: '100k+', label: 'inference requests a day' },
-    { value: 'Tens of TB', label: 'on the data platform, up from a few GB' },
+    { icon: 'group', value: '5', label: 'people on the AI team, built from scratch' },
+    { icon: 'domain', value: 'Hundreds', label: 'of people use our inference service every day' },
+    { icon: 'monitoring', value: '100k+', label: 'inference requests a day' },
+    { icon: 'database', value: 'Tens of TB', label: 'on the data platform, up from a few GB' },
   ],
   experience: [
     {
