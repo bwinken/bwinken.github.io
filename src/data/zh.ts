@@ -2,14 +2,14 @@ import type { LocaleContent } from './types';
 
 export const zh: LocaleContent = {
   meta: {
-    title: '馬咏治 Win-Ken Beh｜瑞鼎科技 AI 團隊負責人',
-    description: '瑞鼎科技 AI 團隊負責人，具 IC 設計背景，負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電子所博士。',
+    title: '馬咏治 Win-Ken Beh｜AI 團隊負責人',
+    description: 'AI 團隊負責人，具 IC 設計背景，負責企業內部的 AI 應用、模型推論服務與資料平台。臺大電子所博士。',
   },
   name: '馬咏治',
   altName: 'Win-Ken (Kane) Beh',
-  headline: '瑞鼎科技 AI 團隊負責人',
+  headline: 'AI 團隊負責人',
   statement:
-    '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在瑞鼎科技帶領 AI 團隊，負責公司內部的 AI 應用、模型推論服務與資料平台。',
+    '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在 IC 設計公司帶領 AI 團隊，負責內部的 AI 應用、模型推論服務與資料平台。',
   scaleTitle: '從零開始，到全公司都在用。',
   highlights: [
     { value: '5 人', label: 'AI 團隊，從零組建' },

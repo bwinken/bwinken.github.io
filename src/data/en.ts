@@ -2,14 +2,14 @@ import type { LocaleContent } from './types';
 
 export const en: LocaleContent = {
   meta: {
-    title: 'Win-Ken (Kane) Beh | AI Team Lead, Raydium',
+    title: 'Win-Ken (Kane) Beh | AI Team Lead',
     description:
-      'AI team lead at Raydium with a background in IC design, responsible for internal AI applications, model inference and the data platform. PhD, National Taiwan University.',
+      'AI team lead with a background in IC design, responsible for internal AI applications, model inference and the data platform. PhD, National Taiwan University.',
   },
   name: 'Win-Ken (Kane) Beh',
-  headline: 'AI Team Lead, Raydium',
+  headline: 'AI Team Lead',
   statement:
-    'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at Raydium, responsible for internal AI applications, model inference and the data platform.',
+    'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at an IC design company, responsible for internal AI applications, model inference and the data platform.',
   scaleTitle: 'From nothing to company-wide.',
   highlights: [
     { value: '5', label: 'people on the AI team, built from scratch' },
