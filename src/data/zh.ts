@@ -136,7 +136,7 @@ export const zh: LocaleContent = {
     teaching: '助教經驗',
     allPublications: '完整論文列表',
     contact: '聯絡',
-    contactLead: '對 AI 團隊管理、企業 AI 平台相關的機會有興趣，歡迎來信。',
+    contactLead: '',
     scrollHint: '往下捲動',
     emailMe: '寄信',
     copyEmail: '複製 Email',

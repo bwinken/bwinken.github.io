@@ -16,7 +16,7 @@ const c = content[locale];
 <section class="block block-alt contact" id="contact">
   <div class="container">
     <h2 class="big-title reveal">{c.ui.contact}</h2>
-    <p class="lead reveal">{c.ui.contactLead}</p>
+    {c.ui.contactLead && <p class="lead reveal">{c.ui.contactLead}</p>}
     <p class="email reveal"><EmailLink showAddress /></p>
     <div class="buttons reveal no-print">
       <CopyEmail locale={locale} class="btn-outlined" />

@@ -135,7 +135,7 @@ export const en: LocaleContent = {
     teaching: 'Teaching',
     allPublications: 'Full list',
     contact: 'Contact',
-    contactLead: 'Open to opportunities in AI team leadership and enterprise AI platforms. Feel free to reach out.',
+    contactLead: '',
     scrollHint: 'Scroll',
     emailMe: 'Email',
     copyEmail: 'Copy email',

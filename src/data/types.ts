@@ -128,6 +128,7 @@ export interface LocaleContent {
     /** 連到 Google Scholar 的連結文字 */
     allPublications: string;
     contact: string;
+    /** 聯絡標題下的一句話；留空就不顯示 */
     contactLead: string;
     scrollHint: string;
     emailMe: string;
