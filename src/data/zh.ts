@@ -52,8 +52,7 @@ export const zh: LocaleContent = {
     },
     {
       org: '群聯電子',
-      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/phison.svg'
-      logo: '',
+      logo: '/logos/phison.png',
       period: '2022',
       roles: [{ title: '實習生', period: '2022' }],
       groups: [{ points: ['研究 AOI 檢測的訓練資料精簡方法'] }],

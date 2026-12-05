@@ -51,8 +51,7 @@ export const en: LocaleContent = {
     },
     {
       org: 'Phison Electronics',
-      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/phison.svg'
-      logo: '',
+      logo: '/logos/phison.png',
       period: '2022',
       roles: [{ title: 'Intern', period: '2022' }],
       groups: [{ points: ['Researched training-data reduction for AOI inspection'] }],
