@@ -13,7 +13,7 @@ export type IconName =
   | 'category'
   | 'domain'
   | 'monitoring'
-  | 'database' | 'neurology' | 'memory' | 'cloud' | 'code' | 'groups' | 'science';
+  | 'database' | 'neurology' | 'memory' | 'cloud' | 'code' | 'groups' | 'science' | 'apps' | 'dns';
 
 /** 「規模」區塊的大數字 */
 export interface Highlight {
@@ -57,7 +57,17 @@ export interface Education {
 export interface SkillGroup {
   icon: IconName;
   category: string;
+  /** 名稱下方的小字 */
+  note?: string;
   items: string[];
+}
+
+/** 技能用「五層蛋糕」呈現：由上到下 應用 → 模型 → 資料 → 基礎設施 → 晶片，另有一欄貫穿各層 */
+export interface Skills {
+  /** 由上（應用）到下（晶片）排列 */
+  layers: SkillGroup[];
+  /** 貫穿各層的能力，例如管理 */
+  across: SkillGroup;
 }
 
 /** 研究所時的實驗室管理與計畫經驗 */
@@ -98,7 +108,7 @@ export interface LocaleContent {
   highlights: Highlight[];
   experience: Experience[];
   education: Education[];
-  skills: SkillGroup[];
+  skills: Skills;
   publications: Publication[];
   /** 顯示在學歷下方；留空就不顯示 */
   lab?: LabRole;
@@ -111,6 +121,7 @@ export interface LocaleContent {
     experience: string;
     education: string;
     skills: string;
+    skillsLead: string;
     publications: string;
     lab: string;
     teaching: string;

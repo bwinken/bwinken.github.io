@@ -81,6 +81,20 @@ const revealObserver = new IntersectionObserver(
 );
 document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+/* 技能的五層蛋糕：大半進入畫面後才一層層疊起來 */
+const stackObserver = new IntersectionObserver(
+  (entries) => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in');
+        stackObserver.unobserve(entry.target);
+      }
+    }
+  },
+  { threshold: 0.3 },
+);
+document.querySelectorAll('[data-stack]').forEach((el) => stackObserver.observe(el));
+
 /* ---------- 開場：捲動時縮小淡出 ---------- */
 const hero = document.querySelector<HTMLElement>('[data-hero]');
 const heroCue = document.querySelector<HTMLElement>('[data-hero-cue]');

@@ -74,14 +74,17 @@ export const zh: LocaleContent = {
       period: '2014 – 2018',
     },
   ],
-  skills: [
-    { icon: 'neurology', category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },
-    { icon: 'cloud', category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
-    { icon: 'groups', category: '管理', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
-    { icon: 'code', category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { icon: 'memory', category: 'IC 設計', items: ['熟悉前端設計', '了解後端設計流程'] },
-    { icon: 'science', category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
-  ],
+  // 五層蛋糕：由上到下 應用 → 模型 → 資料 → 基礎設施 → 晶片；管理貫穿各層
+  skills: {
+    layers: [
+      { icon: 'apps', category: '應用', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析', 'Python', 'FastAPI'] },
+      { icon: 'neurology', category: '模型', items: ['PyTorch', '深度學習', '生醫訊號處理'] },
+      { icon: 'database', category: '資料', items: ['資料平台', '資料治理'] },
+      { icon: 'dns', category: '基礎設施', items: ['模型推論服務', '混合雲部署', 'GPU 資源管理', 'Docker'] },
+      { icon: 'memory', category: '晶片與硬體', items: ['熟悉前端設計', '了解後端設計流程', 'Verilog', '穿戴式裝置'] },
+    ],
+    across: { icon: 'groups', category: '管理', note: '貫穿各層', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
+  },
   // 實驗室管理與計畫（顯示在學歷下方）
   lab: {
     summary: '博士班期間擔任實驗室 Lab Manager，參與計畫提案，並統籌計畫執行與研究生分工。',
@@ -127,6 +130,7 @@ export const zh: LocaleContent = {
     experience: '經歷',
     education: '學歷',
     skills: '技能',
+    skillsLead: '從晶片到應用，AI 的每一層都做過。',
     publications: '代表論文',
     lab: '實驗室管理與計畫',
     teaching: '助教經驗',

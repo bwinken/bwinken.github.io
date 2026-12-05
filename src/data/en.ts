@@ -73,14 +73,17 @@ export const en: LocaleContent = {
       period: '2014 – 2018',
     },
   ],
-  skills: [
-    { icon: 'neurology', category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
-    { icon: 'cloud', category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
-    { icon: 'groups', category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC', 'Project proposals & delivery'] },
-    { icon: 'code', category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { icon: 'memory', category: 'IC design', items: ['Front-end design', 'Back-end flow (familiar)'] },
-    { icon: 'science', category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
-  ],
+  // Five-layer cake, top to bottom: applications → models → data → infrastructure → chips; leadership spans all layers
+  skills: {
+    layers: [
+      { icon: 'apps', category: 'Applications', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing', 'Python', 'FastAPI'] },
+      { icon: 'neurology', category: 'Models', items: ['PyTorch', 'Deep learning', 'Biomedical signal processing'] },
+      { icon: 'database', category: 'Data', items: ['Data platforms', 'Data governance'] },
+      { icon: 'dns', category: 'Infrastructure', items: ['Model inference', 'Hybrid-cloud deployment', 'GPU resource management', 'Docker'] },
+      { icon: 'memory', category: 'Chips & hardware', items: ['Front-end design', 'Back-end flow (familiar)', 'Verilog', 'Wearables'] },
+    ],
+    across: { icon: 'groups', category: 'Leadership', note: 'Across every layer', items: ['Team building', 'Technical planning', 'SDLC', 'Proposals & delivery'] },
+  },
   // Lab management and research projects (shown under Education)
   lab: {
     summary: 'Lab manager during the Ph.D.: contributed to project proposals, coordinated project execution and organized the work of graduate students.',
@@ -126,6 +129,7 @@ export const en: LocaleContent = {
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
+    skillsLead: 'Hands-on across every layer of AI, from chips to applications.',
     publications: 'Selected publications',
     lab: 'Lab management & projects',
     teaching: 'Teaching',
