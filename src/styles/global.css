@@ -1,7 +1,8 @@
 /*
  * 設計框架：Google Material Design 3
  * - 色彩採 Google 藍為主色的 M3 色票；淺色／深色兩組，預設跟隨系統，可用右上角按鈕切換
- * - 字體：英文 Google Sans、中文 Chiron GoRound TC 圓體（皆自架、OFL 授權）
+ * - 字體：英文 Google Sans；中文同 Apple 台灣官網用蘋方（PingFang TC，Apple 裝置內建），
+ *   其他裝置改用思源黑體 Noto Sans TC（自架、OFL 授權）。蘋方最粗到 600，所以中文標題用 600
  * - 版面採捲動敘事（類似 Apple 產品頁）：每個區塊滿版、大標題，捲動到才浮現；
  *   開場會隨捲動縮小淡出，介紹文字逐字亮起，經歷左欄固定、右欄逐條出現
  * - 不用卡片牆、裝飾圖示；圖示只用在按鈕上
@@ -29,7 +30,7 @@
   --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 1px 3px 1px rgb(0 0 0 / 0.15);
   --shadow-2: 0 1px 2px rgb(0 0 0 / 0.3), 0 2px 6px 2px rgb(0 0 0 / 0.15);
 
-  --font: 'Google Sans', 'Chiron GoRound TC Variable', 'PingFang TC', 'Microsoft JhengHei', Roboto, Arial, sans-serif;
+  --font: 'Google Sans', 'PingFang TC', 'Noto Sans TC Variable', 'Microsoft JhengHei', Roboto, Arial, sans-serif;
 
   /* M3 字級 */
   --display-s: 36px;
@@ -191,7 +192,7 @@ ul {
   margin-bottom: clamp(40px, 8vh, 80px);
 }
 html[lang^='zh'] .big-title {
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.02em;
 }
 
