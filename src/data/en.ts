@@ -9,15 +9,15 @@ export const en: LocaleContent = {
   name: 'Win-Ken (Kane) Beh',
   intro: [
     'I lead an AI team that puts AI into real use inside the enterprise. Besides building AI applications, I define the team’s software development lifecycle (SDLC), build our lakehouse data platform and drive data governance, and run an in-house inference service that spans on-prem and multiple clouds.',
-    'I studied Electrical Engineering at National Taiwan University and went straight from my bachelor’s into the PhD program at NTU’s Graduate Institute of Electronics Engineering, researching algorithms, and I have a background in IC design. After moving to industry I switched to AI, starting as an engineer and now leading the team.',
+    'I studied Electrical Engineering at National Taiwan University and went straight from my bachelor’s into the PhD program at NTU’s Graduate Institute of Electronics Engineering, researching algorithms, and I have a background in IC design. After graduating I moved into AI, joining Raydium as a Senior Engineer in 2023 and leading its AI team since 2025.',
   ],
   experience: [
     {
-      // TODO: confirm title and when the team-lead role started
-      role: 'AI Team Lead',
+      role: 'Deputy Manager, AI Team Lead',
       org: 'Raydium',
-      period: '2023 – Present',
+      period: 'Jul 2023 – Present',
       highlights: [
+        'Joined as a Senior Engineer in 2023; leading the AI team since 2025',
         'Lead the AI team and defined its software development lifecycle (SDLC)',
         'Built a lakehouse data platform and drive data governance',
         'Built an in-house inference service with a hybrid on-prem + multi-cloud architecture',

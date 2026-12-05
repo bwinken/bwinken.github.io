@@ -9,15 +9,15 @@ export const zh: LocaleContent = {
   name: 'Win-Ken (Kane) Beh 馬咏治',
   intro: [
     '我是 AI Team Lead，帶領團隊把 AI 真正落地到企業內部。除了開發 AI 應用，我也負責定義團隊的軟體開發流程（SDLC）、建置 Lakehouse 架構的資料中台並推動資料治理，以及維運橫跨地端與多雲的 in-house 推論服務。',
-    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。進入業界後轉向 AI，從工程師做起，到現在帶領整個團隊。',
+    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。畢業後轉向 AI，2023 年以資深工程師加入瑞鼎，2025 年起帶領 AI 團隊。',
   ],
   experience: [
     {
-      // TODO: 確認職稱、何時升任 Team Lead
-      role: 'AI Team Lead',
+      role: '副理・AI 團隊負責人',
       org: '瑞鼎科技',
-      period: '2023 – 現在',
+      period: '2023.07 – 現在',
       highlights: [
+        '2023 年以資深工程師加入，2025 年起帶領 AI 團隊',
         '帶領 AI 團隊，並定義團隊的軟體開發流程（SDLC）',
         '建置 Lakehouse 架構的資料中台，推動資料治理',
         '建立 in-house 推論服務，採地端與多雲的混合架構',
