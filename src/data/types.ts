@@ -38,6 +38,8 @@ export interface ExperienceGroup {
 
 export interface Experience {
   org: string;
+  /** 公司 logo，放在 public/logos/ 底下，例如 '/logos/raydium.svg'；留空就不顯示 */
+  logo?: string;
   period: string;
   roles: Role[];
   groups: ExperienceGroup[];

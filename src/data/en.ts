@@ -20,6 +20,8 @@ export const en: LocaleContent = {
   experience: [
     {
       org: 'Raydium Semiconductor',
+      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/raydium.svg'
+      logo: '',
       period: 'Jul 2023 – Present',
       roles: [
         { title: 'Deputy Manager, AI Team Lead', period: '2026 – Present' },
@@ -50,6 +52,8 @@ export const en: LocaleContent = {
     },
     {
       org: 'Phison Electronics',
+      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/phison.svg'
+      logo: '',
       period: '2022',
       roles: [{ title: 'Intern', period: '2022' }],
       groups: [{ points: ['Researched training-data reduction for AOI inspection'] }],
