@@ -58,6 +58,7 @@ export const zh: LocaleContent = {
       groups: [{ points: ['研究 AOI 檢測的訓練資料精簡方法'] }],
     },
   ],
+  // 學歷由新到舊；頁面上會反過來，由左到右照時間排
   education: [
     {
       degree: '電子工程學研究所 博士',

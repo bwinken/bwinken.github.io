@@ -1,5 +1,10 @@
 ---
-/** 學歷 */
+/**
+ * 學歷：由左到右的時間軸。
+ * - 資料是新到舊，這裡反過來排，最早的在最左邊
+ * - 每個學位一個圓點；捲到時線由左往右畫出來，圓點依序亮起
+ * - 全部同一所學校時，校名（和 logo）只在上方顯示一次
+ */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
 
@@ -9,15 +14,32 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
+const items = [...c.education].reverse();
+const sameSchool = items.every((e) => e.school === items[0]?.school);
+const headLogo = sameSchool ? items.find((e) => e.logo)?.logo : undefined;
 ---
 
 <Section title={c.ui.education} id="education" alt>
-  <ol class="edu">
+  {
+    sameSchool && items[0] && (
+      <div class="school-head reveal">
+        {headLogo && <img class="logo" src={headLogo} alt="" loading="lazy" decoding="async" />}
+        <h3 class="school">{items[0].school}</h3>
+      </div>
+    )
+  }
+  <ol class="steps reveal" style={`--n:${items.length}`}>
     {
-      c.education.map((e, i) => (
-        <li class="row reveal" style={`--d:${i * 120}ms`}>
+      items.map((e, i) => (
+        <li class="step" style={`--i:${i}`}>
+          <span class="dot" aria-hidden="true" />
           <p class="period">{e.period}</p>
-          <h3 class="school">{e.school}</h3>
+          {!sameSchool && (
+            <div class="school-row">
+              {e.logo && <img class="logo" src={e.logo} alt="" loading="lazy" decoding="async" />}
+              <h3 class="school">{e.school}</h3>
+            </div>
+          )}
           <p class="degree">{e.degree}</p>
           {e.note && <p class="note">{e.note}</p>}
         </li>
@@ -27,31 +49,131 @@ const c = content[locale];
 </Section>
 
 <style>
-  .edu {
+  .school-head,
+  .school-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .school-head {
+    margin-bottom: clamp(40px, 6vh, 64px);
+  }
+  .logo {
+    flex: none;
+    width: clamp(44px, 4.4vw, 56px);
+    height: clamp(44px, 4.4vw, 56px);
+    object-fit: contain;
+  }
+  .school {
+    font-size: clamp(26px, 3vw, 34px);
+    font-weight: 500;
+  }
+
+  /* 時間軸：圓點中心在每欄左上角，線橫跨整排，往右淡出 */
+  .steps {
+    --dot: 16px;
+    position: relative;
     display: grid;
-    gap: 48px;
+    grid-template-columns: repeat(var(--n), minmax(0, 1fr));
+    gap: 24px;
   }
-  @media (min-width: 760px) {
-    .edu {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+  .steps::before,
+  .steps::after {
+    content: '';
+    position: absolute;
+    top: calc(var(--dot) / 2 - 1px);
+    left: calc(var(--dot) / 2);
+    right: 0;
+    height: 2px;
+    border-radius: 1px;
   }
+  .steps::before {
+    background: linear-gradient(to right, var(--outline-variant) 80%, transparent);
+  }
+  .steps::after {
+    /* 填色停在最後一個圓點：最後一欄寬度減去半個圓點 */
+    right: calc((100% - (var(--n) - 1) * 24px) / var(--n) - var(--dot) / 2);
+    background: var(--primary);
+    transform-origin: left;
+  }
+  :global(.js) .steps::after {
+    transform: scaleX(0);
+    transition: transform 1.4s var(--ease-out) 0.3s;
+  }
+  :global(.js) .steps:global(.in)::after {
+    transform: none;
+  }
+
+  .step {
+    position: relative;
+    padding-top: calc(var(--dot) + 24px);
+  }
+  .dot {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: var(--dot);
+    height: var(--dot);
+    border-radius: 50%;
+    background: var(--primary);
+    border: 2px solid var(--primary);
+    box-shadow: 0 0 0 5px var(--surface-container);
+  }
+  :global(.js) .dot {
+    background: var(--surface-container);
+    border-color: var(--outline);
+    transition:
+      background-color 0.4s var(--ease),
+      border-color 0.4s var(--ease);
+    transition-delay: calc(0.3s + var(--i) * 1.1s);
+  }
+  :global(.js) .steps:global(.in) .dot {
+    background: var(--primary);
+    border-color: var(--primary);
+  }
+  /* 文字跟著圓點依序出現 */
+  :global(.js) .step > :not(.dot) {
+    opacity: 0;
+    transform: translateY(12px);
+    transition:
+      opacity 0.8s var(--ease-out),
+      transform 0.8s var(--ease-out);
+    transition-delay: calc(0.4s + var(--i) * 1.1s);
+  }
+  :global(.js) .steps:global(.in) .step > :not(.dot) {
+    opacity: 1;
+    transform: none;
+  }
+
   .period {
     font-size: var(--body-m);
     color: var(--on-surface-variant);
     font-variant-numeric: tabular-nums;
   }
-  .school {
+  .school-row {
     margin-top: 8px;
-    font-size: clamp(24px, 2.6vw, 30px);
-    font-weight: 500;
   }
   .degree {
-    margin-top: 4px;
-    font-size: 18px;
+    margin-top: 6px;
+    font-size: clamp(18px, 2vw, 22px);
+    font-weight: 500;
+    line-height: 1.45;
   }
   .note {
-    margin-top: 4px;
+    margin-top: 6px;
+    font-size: var(--body-m);
     color: var(--on-surface-variant);
+  }
+  :global(html[lang^='zh']) .degree,
+  :global(html[lang^='zh']) .note {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  @media print {
+    :global(.js) .step > :not(.dot) {
+      opacity: 1;
+      transform: none;
+    }
   }
 </style>

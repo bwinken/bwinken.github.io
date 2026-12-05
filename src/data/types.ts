@@ -48,6 +48,8 @@ export interface Experience {
 export interface Education {
   degree: string;
   school: string;
+  /** 學校 logo，放在 public/logos/ 底下；留空就不顯示 */
+  logo?: string;
   period: string;
   note?: string;
 }

@@ -57,6 +57,7 @@ export const en: LocaleContent = {
       groups: [{ points: ['Researched training-data reduction for AOI inspection'] }],
     },
   ],
+  // 學歷由新到舊；頁面上會反過來，由左到右照時間排
   education: [
     {
       degree: 'Ph.D., Electronics Engineering',
