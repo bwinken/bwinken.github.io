@@ -73,14 +73,14 @@ export const en: LocaleContent = {
       period: '2014 – 2018',
     },
   ],
-  // Five-layer cake, top to bottom: applications → models → data → infrastructure → chips; leadership spans all layers
+  // Jensen Huang's five-layer AI cake, top to bottom: applications → models → infrastructure → chips → energy; empty layers stay empty; leadership spans all layers
   skills: {
     layers: [
       { icon: 'apps', category: 'Applications', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing', 'Python', 'FastAPI'] },
       { icon: 'neurology', category: 'Models', items: ['PyTorch', 'Deep learning'] },
-      { icon: 'database', category: 'Data', items: ['Enterprise data platform', 'Data governance'] },
-      { icon: 'dns', category: 'Infrastructure', items: ['Model inference', 'Hybrid-cloud deployment', 'GPU resource management', 'Docker'] },
-      { icon: 'memory', category: 'Chips & hardware', items: ['Verilog', 'Wearables'] },
+      { icon: 'dns', category: 'Infrastructure', items: ['Model inference', 'Hybrid-cloud deployment', 'GPU resource management', 'Enterprise data platform', 'Data governance', 'Docker'] },
+      { icon: 'memory', category: 'Chips', items: ['Verilog'] },
+      { icon: 'bolt', category: 'Energy', items: [] },
     ],
     across: { icon: 'groups', category: 'Leadership', note: 'Across every layer', items: ['Team building', 'Technical planning', 'SDLC', 'Proposals & delivery'] },
   },
@@ -129,7 +129,7 @@ export const en: LocaleContent = {
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
-    skillsLead: 'Hands-on across every layer of AI, from chips to applications.',
+    skillsLead: 'Mapped to the five layers of AI, from chips up to applications.',
     publications: 'Selected publications',
     lab: 'Lab management & projects',
     teaching: 'Teaching',

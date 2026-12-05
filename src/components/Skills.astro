@@ -1,7 +1,8 @@
 ---
 /**
  * 技能：「五層蛋糕」。
- * - 由上到下：應用 → 模型 → 資料 → 基礎設施 → 晶片，越底層顏色越深
+ * - 依黃仁勳的 AI 五層：由上到下 應用 → 模型 → 基礎設施 → 晶片 → 能源，越底層顏色越深
+ * - 沒有相關技能的層只顯示層名（虛線框、淡色）
  * - 右邊一欄（管理）貫穿各層；手機放在蛋糕下方
  * - 捲動到時由下往上一層層疊起來（src/scripts/ui.ts 的 [data-stack]）
  */
@@ -25,7 +26,7 @@ const n = layers.length;
     <ol class="layers">
       {
         layers.map((g, i) => (
-          <li class="layer" style={`--t: ${i}; --b: ${n - 1 - i}`}>
+          <li class:list={['layer', { empty: !g.items.length }]} style={`--t: ${i}; --b: ${n - 1 - i}`}>
             <div class="layer-head">
               <span class="num">{String(n - i).padStart(2, '0')}</span>
               <span class="badge">
@@ -33,11 +34,11 @@ const n = layers.length;
               </span>
               <h3 class="name">{g.category}</h3>
             </div>
-            <ul class="chips">
+            {g.items.length > 0 && <ul class="chips">
               {g.items.map((item) => (
                 <li class="chip">{item}</li>
               ))}
-            </ul>
+            </ul>}
           </li>
         ))
       }
@@ -93,6 +94,17 @@ const n = layers.length;
       var(--primary-container) calc(100% - var(--b) * 18%),
       var(--surface)
     );
+  }
+  /* 空的層：不填色、虛線框、淡一點 */
+  .layer.empty {
+    background: none;
+    border: 1px dashed var(--outline-variant);
+  }
+  .layer.empty .layer-head {
+    opacity: 0.55;
+  }
+  .layer.empty .badge {
+    background: var(--surface-container, var(--surface));
   }
   .layer:first-child {
     border-top-left-radius: var(--r-l);

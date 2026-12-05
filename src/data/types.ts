@@ -13,7 +13,7 @@ export type IconName =
   | 'category'
   | 'domain'
   | 'monitoring'
-  | 'database' | 'neurology' | 'memory' | 'cloud' | 'code' | 'groups' | 'science' | 'apps' | 'dns';
+  | 'database' | 'neurology' | 'memory' | 'cloud' | 'code' | 'groups' | 'science' | 'apps' | 'dns' | 'bolt';
 
 /** 「規模」區塊的大數字 */
 export interface Highlight {
@@ -62,9 +62,9 @@ export interface SkillGroup {
   items: string[];
 }
 
-/** 技能用「五層蛋糕」呈現：由上到下 應用 → 模型 → 資料 → 基礎設施 → 晶片，另有一欄貫穿各層 */
+/** 技能依黃仁勳的「AI 五層蛋糕」盤點：由上到下 應用 → 模型 → 基礎設施 → 晶片 → 能源，另有一欄貫穿各層 */
 export interface Skills {
-  /** 由上（應用）到下（晶片）排列 */
+  /** 由上（應用）到下（能源）排列；沒有相關技能的層 items 留空，畫面上只顯示層名 */
   layers: SkillGroup[];
   /** 貫穿各層的能力，例如管理 */
   across: SkillGroup;

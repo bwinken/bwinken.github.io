@@ -74,14 +74,14 @@ export const zh: LocaleContent = {
       period: '2014 – 2018',
     },
   ],
-  // 五層蛋糕：由上到下 應用 → 模型 → 資料 → 基礎設施 → 晶片；管理貫穿各層
+  // 依黃仁勳的 AI 五層蛋糕：由上到下 應用 → 模型 → 基礎設施 → 晶片 → 能源；沒有的層留空；管理貫穿各層
   skills: {
     layers: [
       { icon: 'apps', category: '應用', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析', 'Python', 'FastAPI'] },
       { icon: 'neurology', category: '模型', items: ['PyTorch', '深度學習'] },
-      { icon: 'database', category: '資料', items: ['資料中台', '資料治理'] },
-      { icon: 'dns', category: '基礎設施', items: ['模型推論服務', '混合雲部署', 'GPU 資源管理', 'Docker'] },
-      { icon: 'memory', category: '晶片與硬體', items: ['Verilog', '穿戴式裝置'] },
+      { icon: 'dns', category: '基礎設施', items: ['模型推論服務', '混合雲部署', 'GPU 資源管理', '資料中台', '資料治理', 'Docker'] },
+      { icon: 'memory', category: '晶片', items: ['Verilog'] },
+      { icon: 'bolt', category: '能源', items: [] },
     ],
     across: { icon: 'groups', category: '管理', note: '貫穿各層', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
   },
@@ -130,7 +130,7 @@ export const zh: LocaleContent = {
     experience: '經歷',
     education: '學歷',
     skills: '技能',
-    skillsLead: '從晶片到應用，AI 的每一層都做過。',
+    skillsLead: '以 AI 的五層架構盤點，從晶片一路到應用。',
     publications: '代表論文',
     lab: '實驗室管理與計畫',
     teaching: '助教經驗',
