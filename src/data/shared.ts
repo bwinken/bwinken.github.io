@@ -4,8 +4,7 @@
 const allLinks = [
   { label: 'GitHub', href: 'https://github.com/bwinken' },
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/win-ken-beh' },
-  // TODO: 填入 Google Scholar 個人頁網址（留空就不會顯示）
-  { label: 'Google Scholar', href: '' },
+  { label: 'Google Scholar', href: 'https://scholar.google.com/citations?user=eRzZnfEAAAAJ' },
 ];
 
 export const shared = {
