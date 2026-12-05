@@ -78,8 +78,8 @@ export const zh: LocaleContent = {
   skills: {
     layers: [
       { icon: 'apps', category: '應用', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析', 'Python', 'FastAPI'] },
-      { icon: 'neurology', category: '模型', items: ['PyTorch', '深度學習', '生醫訊號處理'] },
-      { icon: 'database', category: '資料', items: ['資料平台', '資料治理'] },
+      { icon: 'neurology', category: '模型', items: ['PyTorch', '深度學習'] },
+      { icon: 'database', category: '資料', items: ['資料中台', '資料治理'] },
       { icon: 'dns', category: '基礎設施', items: ['模型推論服務', '混合雲部署', 'GPU 資源管理', 'Docker'] },
       { icon: 'memory', category: '晶片與硬體', items: ['Verilog', '穿戴式裝置'] },
     ],

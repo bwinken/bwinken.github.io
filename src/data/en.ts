@@ -77,8 +77,8 @@ export const en: LocaleContent = {
   skills: {
     layers: [
       { icon: 'apps', category: 'Applications', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing', 'Python', 'FastAPI'] },
-      { icon: 'neurology', category: 'Models', items: ['PyTorch', 'Deep learning', 'Biomedical signal processing'] },
-      { icon: 'database', category: 'Data', items: ['Data platforms', 'Data governance'] },
+      { icon: 'neurology', category: 'Models', items: ['PyTorch', 'Deep learning'] },
+      { icon: 'database', category: 'Data', items: ['Enterprise data platform', 'Data governance'] },
       { icon: 'dns', category: 'Infrastructure', items: ['Model inference', 'Hybrid-cloud deployment', 'GPU resource management', 'Docker'] },
       { icon: 'memory', category: 'Chips & hardware', items: ['Verilog', 'Wearables'] },
     ],
