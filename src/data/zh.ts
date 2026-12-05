@@ -4,12 +4,12 @@ export const zh: LocaleContent = {
   meta: {
     title: '馬咏治 Win-Ken Beh｜AI Team Lead',
     description:
-      'AI Team Lead，負責 AI 應用、AI 團隊 SDLC、Lakehouse 資料中台與資料治理，以及地端＋多雲的 in-house 推論服務。臺大電機博士。',
+      '瑞鼎科技 AI 團隊負責人，從零組建團隊，負責 AI 應用、地端＋多雲的 in-house 推論服務與 Lakehouse 資料中台。臺大電子所博士。',
   },
   name: 'Win-Ken (Kane) Beh 馬咏治',
   intro: [
-    '我是 AI Team Lead，帶領團隊把 AI 真正落地到企業內部。除了開發 AI 應用，我也負責定義團隊的軟體開發流程（SDLC）、建置 Lakehouse 架構的資料中台並推動資料治理，以及維運橫跨地端與多雲的 in-house 推論服務。',
-    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。畢業後轉向 AI，2023 年以資深工程師加入瑞鼎，2025 年起帶領 AI 團隊。',
+    '我在瑞鼎科技帶領 AI 團隊，目前 5 人。這個團隊是從零開始的，從爭取資源、找人到決定技術方向，都由我一路推動。我們負責公司內部的 AI 應用、自建的推論服務（地端加多雲），以及 Lakehouse 資料中台和資料治理；平台上的資料量已經從數 GB 成長到數十 TB。',
+    '我大學讀臺大電機，之後直接逕讀臺大電子所博士班，研究演算法，也有 IC 設計的背景。畢業後轉向 AI，2023 年以高級工程師加入瑞鼎，2025 年起帶領 AI 團隊。',
   ],
   experience: [
     {
@@ -17,9 +17,9 @@ export const zh: LocaleContent = {
       org: '瑞鼎科技',
       period: '2023.07 – 現在',
       highlights: [
-        '2023 年以資深工程師加入，2025 年起帶領 AI 團隊',
-        '帶領 AI 團隊，並定義團隊的軟體開發流程（SDLC）',
-        '建置 Lakehouse 架構的資料中台，推動資料治理',
+        '2023 年以高級工程師加入，2025 年起帶領 AI 團隊，目前 5 人',
+        '從零組建團隊：爭取資源、招募人力、訂定技術方向與開發流程（SDLC）',
+        '建置 Lakehouse 資料中台並推動資料治理，資料量從數 GB 成長到數十 TB',
         '建立 in-house 推論服務，採地端與多雲的混合架構',
         '開發 AI 應用，包含多 Agent 文件問答與 Agentic RAG',
       ],
@@ -67,7 +67,7 @@ export const zh: LocaleContent = {
     {
       title: 'Lakehouse 資料中台與資料治理',
       meta: '資料',
-      description: '以 Lakehouse 架構建置資料中台，並建立資料治理機制，作為各項 AI 應用的資料基礎。',
+      description: '以 Lakehouse 架構建置資料中台並建立資料治理機制，作為各項 AI 應用的資料基礎。資料量從最初的數 GB 成長到數十 TB。',
       figure: 'lakehouse',
     },
     {
