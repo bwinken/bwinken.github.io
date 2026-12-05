@@ -1,0 +1,116 @@
+<!doctype html>
+<!--
+  分享縮圖（public/og.png，1200×630）的原稿。LinkedIn、Facebook、Slack 等貼連結時會顯示這張圖。
+  中文版存成 public/og.png，英文版（網址加 ?lang=en）存成 public/og-en.png。
+  重新產生：npm install 後執行 node scripts/og/render.mjs（需要 Playwright）
+-->
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="../../node_modules/@fontsource-variable/noto-sans-tc/index.css" />
+    <style>
+      @font-face {
+        font-family: 'Google Sans';
+        font-weight: 400;
+        src: url('../../node_modules/@fontsource/google-sans/files/google-sans-latin-400-normal.woff2') format('woff2');
+      }
+      @font-face {
+        font-family: 'Google Sans';
+        font-weight: 500;
+        src: url('../../node_modules/@fontsource/google-sans/files/google-sans-latin-500-normal.woff2') format('woff2');
+      }
+      * {
+        margin: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 630px;
+      }
+      body {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 64px;
+        align-items: center;
+        padding: 0 88px;
+        background: #f8fafd;
+        color: #1f1f1f;
+        font-family: 'Google Sans', 'Noto Sans TC Variable', sans-serif;
+      }
+      .name {
+        font-size: 92px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        line-height: 1.1;
+      }
+      /* 英文名比較長，字小一點 */
+      .en .name {
+        font-size: 64px;
+        font-weight: 500;
+        letter-spacing: 0;
+        white-space: nowrap;
+      }
+      .alt {
+        margin-top: 10px;
+        font-size: 40px;
+        font-weight: 400;
+        color: #444746;
+      }
+      .role {
+        margin-top: 40px;
+        font-size: 34px;
+        font-weight: 500;
+        color: #0b57d0;
+      }
+      .url {
+        margin-top: 56px;
+        font-size: 26px;
+        color: #747775;
+      }
+      /* 右邊：和網站技能段一樣的五層蛋糕，越底層越深；最底層（能源）是虛線框 */
+      .stack {
+        display: grid;
+        gap: 10px;
+      }
+      .stack span {
+        height: 64px;
+        border-radius: 10px;
+      }
+      .stack span:first-child {
+        border-top-left-radius: 22px;
+        border-top-right-radius: 22px;
+      }
+      .stack span:last-child {
+        border-bottom-left-radius: 22px;
+        border-bottom-right-radius: 22px;
+        background: none;
+        border: 2px dashed #c4c7c5;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <h1 class="name" data-t="name"></h1>
+      <p class="alt" data-t="alt"></p>
+      <p class="role" data-t="role"></p>
+      <p class="url" data-t="url"></p>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <span style="background: #e8effd"></span>
+      <span style="background: #d3e3fd"></span>
+      <span style="background: #bcd3fb"></span>
+      <span style="background: #a8c7fa"></span>
+      <span></span>
+    </div>
+    <script>
+      // ?lang=en 產生英文版；預設中文
+      const t = {
+        zh: { name: '馬咏治', alt: 'Win-Ken (Kane) Beh', role: 'AI 團隊負責人', url: 'bwinken.github.io' },
+        en: { name: 'Win-Ken (Kane) Beh', alt: '馬咏治', role: 'AI Team Lead', url: 'bwinken.github.io/en' },
+      }[new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'zh'];
+      for (const el of document.querySelectorAll('[data-t]')) el.textContent = t[el.dataset.t];
+      if (t.url.endsWith('/en')) document.body.classList.add('en');
+    </script>
+  </body>
+</html>

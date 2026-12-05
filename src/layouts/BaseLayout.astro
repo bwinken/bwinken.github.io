@@ -20,6 +20,7 @@ const meta = { ...content[locale].meta, ...(title ? { title } : {}) };
 const site = Astro.site ?? new URL('https://bwinken.github.io');
 const pathOf = (l: Locale) => paths?.[l] ?? locales[l].path;
 const canonical = new URL(pathOf(locale), site).href;
+const ogImage = new URL(locale === 'zh' ? '/og.png' : '/og-en.png', site).href;
 const alternates = (Object.keys(locales) as Locale[]).map((l) => ({
   hreflang: locales[l].htmlLang,
   href: new URL(pathOf(l), site).href,
@@ -56,7 +57,13 @@ const alternates = (Object.keys(locales) as Locale[]).map((l) => ({
     <meta property="og:description" content={meta.description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={locales[locale].ogLocale} />
-    <meta name="twitter:card" content="summary" />
+    <!-- 分享縮圖：中英文各一張，原稿在 scripts/og/ -->
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={meta.title} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <meta name="color-scheme" content="light dark" />
     <slot name="head" />
   </head>
