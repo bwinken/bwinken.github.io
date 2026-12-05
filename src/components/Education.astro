@@ -4,7 +4,7 @@
  * - 資料是新到舊，這裡反過來排，最早的在最左邊
  * - 每個學位一個圓點；捲到時線由左往右畫出來，圓點依序亮起
  * - 全部同一所學校時，校名（和 logo）只在上方顯示一次
- * - 下方列出代表論文（publications），右上角連到 Google Scholar 看完整列表
+ * - 下方依序是助教經驗（teaching）和代表論文（publications），論文右上角連到 Google Scholar
  */
 import { content, shared, type Locale } from '../data';
 import Section from './Section.astro';
@@ -53,10 +53,28 @@ const authors = (a: string) => a.split(me);
     }
   </ol>
   {
+    c.teaching && (
+      <div class="sub">
+        <div class="sub-head reveal">
+          <h3 class="sub-title">{c.ui.teaching}</h3>
+        </div>
+        <p class="teach-summary reveal">{c.teaching.summary}</p>
+        <ul class="courses">
+          {c.teaching.courses.map((k, i) => (
+            <li class="course reveal" style={`--d:${i * 100}ms`}>
+              <span class="course-name">{k.name}</span>
+              {k.note && <span class="course-note">{k.note}</span>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
     c.publications.length > 0 && (
-      <div class="pubs">
-        <div class="pubs-head reveal">
-          <h3 class="pubs-title">{c.ui.publications}</h3>
+      <div class="sub pubs">
+        <div class="sub-head reveal">
+          <h3 class="sub-title">{c.ui.publications}</h3>
           {scholar && (
             <a class="btn btn-text interactive" href={scholar.href} target="_blank" rel="noopener" title={c.ui.allPublications}>
               Google Scholar
@@ -208,29 +226,63 @@ const authors = (a: string) => a.split(me);
     overflow-wrap: anywhere;
   }
 
-  /* 代表論文 */
-  .pubs {
+  /* 助教經驗、代表論文：標題＋細線，下面一條一條 */
+  .sub {
     margin-top: clamp(64px, 10vh, 96px);
   }
-  .pubs-head {
+  .sub-head {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
+    min-height: 40px;
     padding-bottom: 12px;
     border-bottom: 1px solid var(--outline-variant);
   }
-  .pubs-title {
+  .sub-title {
     font-size: var(--title-l);
     font-weight: 500;
   }
-  .pubs-head .btn {
+  .sub-head .btn {
     margin-right: -12px;
   }
-  .pubs-head .btn :global(.icon) {
+  .sub-head .btn :global(.icon) {
     margin-left: 0;
     margin-right: -4px;
   }
+
+  .teach-summary {
+    margin-top: 16px;
+    color: var(--on-surface-variant);
+  }
+  .courses {
+    margin-top: 20px;
+    display: grid;
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .courses {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+  .course {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 18px 20px;
+    border-radius: var(--r-l);
+    background: var(--surface);
+  }
+  .course-name {
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+  .course-note {
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
+  }
+
   .pub {
     padding: 20px 0;
     border-bottom: 1px solid var(--outline-variant);

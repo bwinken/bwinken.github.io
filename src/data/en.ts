@@ -81,6 +81,15 @@ export const en: LocaleContent = {
     { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC'] },
     { category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
   ],
+  // Teaching (shown under Education)
+  teaching: {
+    summary: 'Teaching assistant in graduate school: prepared course materials and taught class sessions.',
+    courses: [
+      { name: 'Switching Circuits and Logic Design' },
+      { name: 'Digital System Design (DSD)' },
+      { name: 'Advanced VLSI Design (AVLSI)' },
+    ],
+  },
   // Selected papers (shown under Education), ordered by Google Scholar citations; the full list links to Google Scholar
   publications: [
     {
@@ -109,6 +118,7 @@ export const en: LocaleContent = {
     education: 'Education',
     skills: 'Skills',
     publications: 'Selected publications',
+    teaching: 'Teaching',
     allPublications: 'Full list',
     contact: 'Contact',
     contactLead: 'I’d be glad to hear from you.',

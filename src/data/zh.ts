@@ -82,6 +82,16 @@ export const zh: LocaleContent = {
     { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC'] },
     { category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
   ],
+  // 助教經驗（顯示在學歷下方）
+  // TODO: 若還有其他工作內容（例如作業、考試設計、實驗課指導）可補在 summary
+  teaching: {
+    summary: '研究所期間擔任以下課程助教，負責教材製作與課堂授課。',
+    courses: [
+      { name: '邏輯設計與交換電路', note: 'Switching Circuits and Logic Design' },
+      { name: '數位系統設計', note: 'Digital System Design (DSD)' },
+      { name: '高等積體電路設計', note: 'Advanced VLSI Design (AVLSI)' },
+    ],
+  },
   // 代表論文（顯示在學歷下方），依 Google Scholar 引用數排序；完整列表連到 Google Scholar
   publications: [
     {
@@ -110,6 +120,7 @@ export const zh: LocaleContent = {
     education: '學歷',
     skills: '技能',
     publications: '代表論文',
+    teaching: '助教經驗',
     allPublications: '完整論文列表',
     contact: '聯絡',
     contactLead: '歡迎來信聊聊。',

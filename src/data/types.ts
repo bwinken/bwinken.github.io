@@ -59,6 +59,13 @@ export interface SkillGroup {
   items: string[];
 }
 
+/** 助教／教學經驗 */
+export interface Teaching {
+  /** 一句話說明角色與工作內容 */
+  summary: string;
+  courses: { name: string; note?: string }[];
+}
+
 export interface Publication {
   title: string;
   authors: string;
@@ -84,6 +91,8 @@ export interface LocaleContent {
   education: Education[];
   skills: SkillGroup[];
   publications: Publication[];
+  /** 顯示在學歷下方；留空就不顯示 */
+  teaching?: Teaching;
   /** 履歷 PDF 路徑（放在 public/ 底下），留空就不顯示 */
   resume?: string;
   ui: {
@@ -92,6 +101,7 @@ export interface LocaleContent {
     education: string;
     skills: string;
     publications: string;
+    teaching: string;
     /** 連到 Google Scholar 的連結文字 */
     allPublications: string;
     contact: string;
