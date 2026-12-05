@@ -9,7 +9,7 @@ export const zh: LocaleContent = {
   altName: 'Win-Ken (Kane) Beh',
   tagline: '喜歡把東西做出來，解決實際的問題。',
   statement:
-    '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在 IC 設計公司帶領 AI 團隊，負責內部的 AI 應用、模型推論服務與資料平台。',
+    '從 IC 設計走到 AI。求學時以 Verilog 做數位電路，現在在 IC 設計公司帶領 AI 團隊，負責內部的 AI 應用、模型推論服務與資料平台。',
   scaleTitle: '從零開始，到全公司都在用。',
   highlights: [
     { icon: 'category', value: '5 人', label: '跨領域 AI 團隊，從零組建' },
@@ -81,7 +81,7 @@ export const zh: LocaleContent = {
       { icon: 'neurology', category: '模型', items: ['PyTorch', '深度學習', '生醫訊號處理'] },
       { icon: 'database', category: '資料', items: ['資料平台', '資料治理'] },
       { icon: 'dns', category: '基礎設施', items: ['模型推論服務', '混合雲部署', 'GPU 資源管理', 'Docker'] },
-      { icon: 'memory', category: '晶片與硬體', items: ['熟悉前端設計', '了解後端設計流程', 'Verilog', '穿戴式裝置'] },
+      { icon: 'memory', category: '晶片與硬體', items: ['Verilog', '穿戴式裝置'] },
     ],
     across: { icon: 'groups', category: '管理', note: '貫穿各層', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
   },

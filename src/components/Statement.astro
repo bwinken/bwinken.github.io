@@ -11,13 +11,37 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
-const pieces = locale === 'zh' ? [...c.statement] : c.statement.split(/(\s+)/);
+/**
+ * 拆成「詞」，每個詞整個不換行（避免「團／隊」這種斷法）。
+ * 中文：用 Intl.Segmenter 斷詞，標點黏在前一個詞後面；詞裡再拆成一個字一個 span 逐字亮起。
+ * 英文：一個詞一個 span。
+ */
+const words: string[][] = [];
+if (locale === 'zh') {
+  for (const { segment, isWordLike } of new Intl.Segmenter('zh-TW', { granularity: 'word' }).segment(c.statement)) {
+    if (/^\s+$/.test(segment)) words.push([segment]);
+    else if (!isWordLike && words.length && !/^\s+$/.test(words[words.length - 1][0])) words[words.length - 1].push(...segment);
+    else words.push([...segment]);
+  }
+} else {
+  for (const w of c.statement.split(/(\s+)/)) words.push([w]);
+}
 ---
 
 <section class="statement" id="intro" data-statement>
   <div class="sticky">
     <p class="text container" aria-label={c.statement}>
-      {pieces.map((p) => (/^\s+$/.test(p) ? p : <span aria-hidden="true">{p}</span>))}
+      {words.map((w) =>
+        /^\s+$/.test(w[0]) ? (
+          w[0]
+        ) : (
+          <span class="w" aria-hidden="true">
+            {w.map((ch) => (
+              <span class="c">{ch}</span>
+            ))}
+          </span>
+        ),
+      )}
     </p>
   </div>
 </section>
@@ -44,13 +68,16 @@ const pieces = locale === 'zh' ? [...c.statement] : c.statement.split(/(\s+)/);
     letter-spacing: 0.03em;
     line-height: 1.55;
   }
-  .text span {
+  .w {
+    white-space: nowrap;
+  }
+  .text .c {
     transition: color 0.25s linear;
   }
-  :global(.js) .text span {
+  :global(.js) .text .c {
     color: var(--outline-variant);
   }
-  :global(.js) .text span:global(.on) {
+  :global(.js) .text .c:global(.on) {
     color: var(--on-surface);
   }
   @media print {

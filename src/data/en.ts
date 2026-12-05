@@ -9,7 +9,7 @@ export const en: LocaleContent = {
   name: 'Win-Ken (Kane) Beh',
   tagline: 'I like building things that solve real problems.',
   statement:
-    'From IC design to AI. Hands-on with front-end design and familiar with the back-end flow, I now lead the AI team at an IC design company, responsible for internal AI applications, model inference and the data platform.',
+    'From IC design to AI. Trained in digital design with Verilog in grad school, I now lead the AI team at an IC design company, responsible for internal AI applications, model inference and the data platform.',
   scaleTitle: 'From nothing to company-wide.',
   highlights: [
     { icon: 'category', value: '5', label: 'people on a cross-functional AI team, built from scratch' },
@@ -80,7 +80,7 @@ export const en: LocaleContent = {
       { icon: 'neurology', category: 'Models', items: ['PyTorch', 'Deep learning', 'Biomedical signal processing'] },
       { icon: 'database', category: 'Data', items: ['Data platforms', 'Data governance'] },
       { icon: 'dns', category: 'Infrastructure', items: ['Model inference', 'Hybrid-cloud deployment', 'GPU resource management', 'Docker'] },
-      { icon: 'memory', category: 'Chips & hardware', items: ['Front-end design', 'Back-end flow (familiar)', 'Verilog', 'Wearables'] },
+      { icon: 'memory', category: 'Chips & hardware', items: ['Verilog', 'Wearables'] },
     ],
     across: { icon: 'groups', category: 'Leadership', note: 'Across every layer', items: ['Team building', 'Technical planning', 'SDLC', 'Proposals & delivery'] },
   },

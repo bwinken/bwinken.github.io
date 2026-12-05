@@ -108,7 +108,7 @@ function updateHero() {
 
 /* ---------- 介紹文字：依捲動進度逐字亮起 ---------- */
 const statement = document.querySelector<HTMLElement>('[data-statement]');
-const statementChars = statement ? [...statement.querySelectorAll<HTMLElement>('span')] : [];
+const statementChars = statement ? [...statement.querySelectorAll<HTMLElement>('.c')] : [];
 let litCount = -1;
 function updateStatement() {
   if (!statement || !statementChars.length) return;
