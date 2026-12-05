@@ -3,7 +3,6 @@
  * - 按鈕水波紋（ripple）
  * - 深色／淺色模式切換（記在 localStorage）
  * - 複製 Email ＋ 底部提示
- * - 捲動時卡片淡入、關鍵數字跳動
  * - 導覽列：捲動後加底色，分頁跟著目前區塊亮起
  * 使用者設定「減少動態效果」時，動畫都會略過。
  */
@@ -66,48 +65,6 @@ document.querySelectorAll<HTMLElement>('[data-copy-email]').forEach((btn) =>
     }
   }),
 );
-
-/* ---------- 捲動時淡入 ---------- */
-const revealObserver = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('in');
-        revealObserver.unobserve(entry.target);
-      }
-    }
-  },
-  { rootMargin: '0px 0px -6% 0px' },
-);
-document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
-
-/* ---------- 數字跳動 ---------- */
-function countUp(el: HTMLElement) {
-  const target = Number(el.dataset.countTo);
-  if (reduceMotion || !Number.isFinite(target)) return;
-  const duration = 1200;
-  const start = performance.now();
-  const tick = (now: number) => {
-    const t = Math.min((now - start) / duration, 1);
-    const eased = 1 - Math.pow(1 - t, 3);
-    el.textContent = String(Math.round(target * eased));
-    if (t < 1) requestAnimationFrame(tick);
-  };
-  el.textContent = '0';
-  requestAnimationFrame(tick);
-}
-const countObserver = new IntersectionObserver(
-  (entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) {
-        countUp(entry.target as HTMLElement);
-        countObserver.unobserve(entry.target);
-      }
-    }
-  },
-  { threshold: 0.6 },
-);
-document.querySelectorAll('[data-count-to]').forEach((el) => countObserver.observe(el));
 
 /* ---------- 導覽列 ---------- */
 const topbar = document.querySelector<HTMLElement>('[data-topbar]');

@@ -3,7 +3,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TopBar from './TopBar.astro';
 import Hero from './Hero.astro';
-import Work from './Work.astro';
 import Experience from './Experience.astro';
 import Education from './Education.astro';
 import Skills from './Skills.astro';
@@ -26,7 +25,6 @@ const updated = new Date().toISOString().slice(0, 10);
   <TopBar locale={locale} />
   <main class="page">
     <Hero locale={locale} />
-    <Work locale={locale} />
     <Experience locale={locale} />
     <Education locale={locale} />
     <Skills locale={locale} />
@@ -45,8 +43,7 @@ const updated = new Date().toISOString().slice(0, 10);
 
 <style>
   footer {
-    margin-top: -32px;
-    text-align: center;
+    margin-top: -16px;
     font-size: var(--label-m);
     color: var(--on-surface-variant);
   }

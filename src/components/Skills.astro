@@ -1,8 +1,7 @@
 ---
-/** 技能：一張卡片，每類一列；左邊分類、右邊 Chip */
+/** 技能：每類一行 */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
-import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -10,24 +9,16 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
+const sep = locale === 'zh' ? '、' : ', ';
 ---
 
 <Section title={c.ui.skills} id="skills">
-  <dl class="skills card reveal">
+  <dl class="skills">
     {
       c.skills.map((g) => (
         <div class="row">
-          <dt class="cat">
-            <Icon name={g.icon} />
-            {g.category}
-          </dt>
-          <dd>
-            <ul class="chips">
-              {g.items.map((s) => (
-                <li class="chip">{s}</li>
-              ))}
-            </ul>
-          </dd>
+          <dt>{g.category}</dt>
+          <dd>{g.items.join(sep)}</dd>
         </div>
       ))
     }
@@ -37,41 +28,22 @@ const c = content[locale];
 <style>
   .skills {
     margin: 0;
-    padding: 8px 24px;
+    display: grid;
+    gap: 8px;
   }
   .row {
     display: grid;
-    gap: 10px;
-    padding: 16px 0;
   }
-  .row + .row {
-    border-top: 1px solid var(--outline-variant);
-  }
-  @media (min-width: 640px) {
+  @media (min-width: 560px) {
     .row {
-      grid-template-columns: 180px minmax(0, 1fr);
-      align-items: center;
+      grid-template-columns: 140px minmax(0, 1fr);
       gap: 16px;
     }
   }
-  .cat {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    font-size: var(--title-m);
-    font-weight: 500;
-  }
-  .cat :global(.icon) {
-    color: var(--primary);
-    width: 20px;
-    height: 20px;
+  dt {
+    color: var(--on-surface-variant);
   }
   dd {
     margin: 0;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
   }
 </style>

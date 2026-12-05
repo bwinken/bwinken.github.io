@@ -1,10 +1,7 @@
 ---
-/**
- * 經歷：每家公司一張卡片；同一家公司有多個職位時，用時間軸串起來看得出升遷（新的在上）。
- */
+/** 經歷：公司、期間、職位（同公司多個職位依序列出）、條列重點 */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
-import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -17,34 +14,25 @@ const c = content[locale];
 <Section title={c.ui.experience} id="experience">
   <ol class="jobs">
     {
-      c.experience.map((e, i) => (
-        <li class="job card reveal" style={`--d:${i * 80}ms`}>
-          <div class="head">
-            <span class="logo">
-              <Icon name="work" />
-            </span>
-            <div class="head-text">
-              <h3 class="org">{e.org}</h3>
-              <span class="period">{e.period}</span>
-            </div>
+      c.experience.map((e) => (
+        <li class="job">
+          <div class="line">
+            <h3 class="org">{e.org}</h3>
+            <span class="period">{e.period}</span>
           </div>
-          <ol class:list={['roles', { multi: e.roles.length > 1 }]}>
+          <ul class="roles">
             {e.roles.map((r) => (
-              <li class="role">
-                <div class="role-head">
-                  <span class="role-title">{r.title}</span>
-                  {e.roles.length > 1 && <span class="period">{r.period}</span>}
-                </div>
-                {r.points && (
-                  <ul class="points">
-                    {r.points.map((p) => (
-                      <li>{p}</li>
-                    ))}
-                  </ul>
-                )}
+              <li>
+                <span class="role">{r.title}</span>
+                {e.roles.length > 1 && <span class="role-period">{r.period}</span>}
               </li>
             ))}
-          </ol>
+          </ul>
+          <ul class="points">
+            {e.points.map((p) => (
+              <li>{p}</li>
+            ))}
+          </ul>
         </li>
       ))
     }
@@ -54,29 +42,12 @@ const c = content[locale];
 <style>
   .jobs {
     display: grid;
-    gap: 16px;
+    gap: 36px;
   }
   .job {
-    padding: 24px;
-    transition-delay: var(--d, 0ms);
+    break-inside: avoid;
   }
-  .head {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-  .logo {
-    display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--r-m);
-    background: var(--surface-container-high);
-    color: var(--on-surface-variant);
-    flex: none;
-  }
-  .head-text {
-    flex: 1;
+  .line {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -84,88 +55,37 @@ const c = content[locale];
     gap: 0 16px;
   }
   .org {
-    font-size: var(--title-l);
-    font-weight: 400;
+    font-size: 18px;
+    font-weight: 500;
   }
-  .period {
+  .period,
+  .role-period {
     font-size: var(--body-m);
     color: var(--on-surface-variant);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
   .roles {
-    margin: 16px 0 0 64px;
+    margin-top: 2px;
     display: grid;
-    gap: 20px;
   }
-  @media (max-width: 559px) {
-    .roles {
-      margin-left: 0;
-    }
-  }
-  .multi {
-    position: relative;
-    padding-left: 24px;
-  }
-  /* 時間軸直線 */
-  .multi::before {
-    content: '';
-    position: absolute;
-    left: 5px;
-    top: 10px;
-    bottom: 10px;
-    width: 2px;
-    border-radius: 2px;
-    background: var(--outline-variant);
-  }
-  .multi .role {
-    position: relative;
-  }
-  .multi .role::before {
-    content: '';
-    position: absolute;
-    left: -24px;
-    top: 6px;
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-    background: var(--surface);
-    border: 2px solid var(--outline);
-  }
-  .multi .role:first-child::before {
-    background: var(--primary);
-    border-color: var(--primary);
-  }
-  .role-head {
+  .roles li {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
     align-items: baseline;
-    gap: 0 16px;
+    gap: 0 12px;
   }
-  .role-title {
-    font-size: var(--title-m);
-    font-weight: 500;
+  .role {
+    color: var(--on-surface);
   }
   .points {
-    margin-top: 6px;
+    margin-top: 12px;
+    padding-left: 1.2em;
+    list-style: disc;
     display: grid;
-    gap: 4px;
-    font-size: var(--body-m);
-    color: var(--on-surface-variant);
+    gap: 6px;
   }
-  .points li {
-    position: relative;
-    padding-left: 16px;
-  }
-  .points li::before {
-    content: '';
-    position: absolute;
-    left: 2px;
-    top: 0.65em;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--outline);
+  .points li::marker {
+    color: var(--outline);
   }
 </style>

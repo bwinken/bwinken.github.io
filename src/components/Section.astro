@@ -1,27 +1,26 @@
 ---
-/** 區塊外框：標題（含圖示）＋內容 */
-import type { IconName } from '../data/types';
-import Icon from './Icon.astro';
-
+/** 區塊：上方細線＋標題＋內容 */
 interface Props {
   title: string;
   id?: string;
-  icon?: IconName;
 }
 
-const { title, id, icon } = Astro.props;
+const { title, id } = Astro.props;
 ---
 
-<section id={id}>
-  <h2 class="section-head reveal">
-    {icon && <Icon name={icon} class="head-icon" />}
-    {title}
-  </h2>
+<section class="section" id={id}>
+  <h2 class="section-title">{title}</h2>
   <slot />
 </section>
 
 <style>
-  :global(.head-icon) {
-    color: var(--primary);
+  .section {
+    padding-top: 32px;
+    border-top: 1px solid var(--outline-variant);
+  }
+  .section-title {
+    margin-bottom: 20px;
+    font-size: var(--title-l);
+    font-weight: 400;
   }
 </style>

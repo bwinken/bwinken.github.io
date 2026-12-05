@@ -1,8 +1,7 @@
 ---
-/** 學歷：一張卡片，每個學位一列 */
+/** 學歷 */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
-import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -13,21 +12,16 @@ const c = content[locale];
 ---
 
 <Section title={c.ui.education} id="education">
-  <ol class="edu card reveal">
+  <ol class="edu">
     {
       c.education.map((e) => (
-        <li class="row">
-          <span class="logo">
-            <Icon name="school" />
-          </span>
-          <div class="text">
-            <div class="line">
-              <h3 class="degree">{e.degree}</h3>
-              <span class="period">{e.period}</span>
-            </div>
-            <p class="school">{e.school}</p>
-            {e.note && <p class="note">{e.note}</p>}
+        <li>
+          <div class="line">
+            <h3 class="school">{e.school}</h3>
+            <span class="period">{e.period}</span>
           </div>
+          <p class="degree">{e.degree}</p>
+          {e.note && <p class="note">{e.note}</p>}
         </li>
       ))
     }
@@ -36,29 +30,8 @@ const c = content[locale];
 
 <style>
   .edu {
-    padding: 8px 24px;
-  }
-  .row {
-    display: flex;
-    gap: 16px;
-    padding: 16px 0;
-  }
-  .row + .row {
-    border-top: 1px solid var(--outline-variant);
-  }
-  .logo {
     display: grid;
-    place-items: center;
-    width: 48px;
-    height: 48px;
-    border-radius: var(--r-m);
-    background: var(--surface-container-high);
-    color: var(--on-surface-variant);
-    flex: none;
-  }
-  .text {
-    flex: 1;
-    min-width: 0;
+    gap: 20px;
   }
   .line {
     display: flex;
@@ -67,8 +40,8 @@ const c = content[locale];
     align-items: baseline;
     gap: 0 16px;
   }
-  .degree {
-    font-size: var(--title-m);
+  .school {
+    font-size: 18px;
     font-weight: 500;
   }
   .period {
@@ -76,7 +49,6 @@ const c = content[locale];
     color: var(--on-surface-variant);
     font-variant-numeric: tabular-nums;
   }
-  .school,
   .note {
     font-size: var(--body-m);
     color: var(--on-surface-variant);

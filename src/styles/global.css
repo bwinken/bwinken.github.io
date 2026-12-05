@@ -2,8 +2,9 @@
  * 設計框架：Google Material Design 3
  * - 色彩採 Google 藍為主色的 M3 色票；淺色／深色兩組，預設跟隨系統，可用右上角按鈕切換
  * - 字體：Google Sans（自架）＋中文系統黑體
- * - 元件：圓角卡片、膠囊按鈕、Chip、頂部導覽列與分頁指示條
- * - 互動：按鈕水波紋（ripple）、hover 狀態層、捲動時淡入、數字跳動、導覽列跟著捲動位置切換
+ * - 版面以文字為主：不用卡片牆、數字看板、裝飾圖示，只有功能性的按鈕才用圖示
+ * - 元件：膠囊按鈕、頂部導覽列與分頁指示條、snackbar
+ * - 互動：按鈕水波紋（ripple）、hover 狀態層、導覽列跟著捲動位置切換
  * - 使用者若設定「減少動態效果」，動畫一律關閉
  */
 :root {
@@ -46,7 +47,7 @@
   --r-xl: 28px;
   --r-full: 999px;
 
-  --maxw: 1040px;
+  --maxw: 880px;
   --bar-h: 64px;
   --ease: cubic-bezier(0.2, 0, 0, 1);
   color-scheme: light;
@@ -254,6 +255,18 @@ ul {
   color: var(--primary);
   border: 1px solid var(--outline);
 }
+.btn-text {
+  background: transparent;
+  color: var(--primary);
+  padding: 0 12px;
+}
+.btn-text .icon {
+  margin-left: -4px;
+}
+/* 中文字型多半沒有 500 字重，標題改用粗體才看得出層次 */
+html[lang^='zh'] :is(.org, .school) {
+  font-weight: 700;
+}
 .icon-btn {
   display: inline-grid;
   place-items: center;
@@ -266,51 +279,6 @@ ul {
   color: var(--on-surface-variant);
 }
 
-/* ---------- Chip ---------- */
-.chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 32px;
-  padding: 0 16px;
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--r-s);
-  font: 500 var(--label-l) / 1 var(--font);
-  color: var(--on-surface-variant);
-  background: transparent;
-  white-space: nowrap;
-}
-
-/* ---------- 卡片 ---------- */
-.card {
-  background: var(--surface);
-  border-radius: var(--r-l);
-  border: 1px solid var(--outline-variant);
-}
-
-/* ---------- 區塊標題 ---------- */
-.section-head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  font-size: var(--headline-s);
-  font-weight: 400;
-}
-
-/* ---------- 捲動時淡入（只有 JS 啟用時才隱藏，避免沒 JS 時看不到內容） ---------- */
-.js .reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-.js .reveal.in {
-  opacity: 1;
-  transform: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -320,10 +288,6 @@ ul {
   *::after {
     animation: none !important;
     transition: none !important;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
   }
 }
 
@@ -340,9 +304,5 @@ ul {
   }
   .no-print {
     display: none !important;
-  }
-  .js .reveal {
-    opacity: 1;
-    transform: none;
   }
 }

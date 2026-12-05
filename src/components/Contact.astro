@@ -1,9 +1,9 @@
 ---
-/** 聯絡：主色調卡片＋按鈕；Email 一樣由瀏覽器端組出 */
+/** 聯絡：Email（由瀏覽器端組出）、複製按鈕、其他連結 */
 import { content, shared, type Locale } from '../data';
 import EmailLink from './EmailLink.astro';
 import CopyEmail from './CopyEmail.astro';
-import Icon from './Icon.astro';
+import Section from './Section.astro';
 
 interface Props {
   locale: Locale;
@@ -13,58 +13,58 @@ const { locale } = Astro.props;
 const c = content[locale];
 ---
 
-<section id="contact" class="contact reveal">
-  <h2 class="title">{c.ui.contact}</h2>
-  <p class="text">
-    {c.ui.contactText}
-    <EmailLink class="address" showAddress />
-  </p>
-  <div class="buttons no-print">
-    <EmailLink class="btn btn-filled interactive">
-      <Icon name="mail" />
-      {c.ui.emailMe}
-    </EmailLink>
-    <CopyEmail locale={locale} class="btn-outlined" />
+<Section title={c.ui.contact} id="contact">
+  <dl class="contact">
+    <div class="row">
+      <dt>Email</dt>
+      <dd>
+        <EmailLink showAddress />
+        <CopyEmail locale={locale} class="copy btn-text no-print" />
+      </dd>
+    </div>
     {
       shared.links.map((l) => (
-        <a class="btn btn-outlined interactive" href={l.href} target="_blank" rel="noopener me">
-          <Icon name="arrow_outward" />
-          {l.label}
-        </a>
+        <div class="row">
+          <dt>{l.label}</dt>
+          <dd>
+            <a href={l.href} target="_blank" rel="noopener me">
+              {l.href.replace(/^https?:\/\//, '')}
+            </a>
+          </dd>
+        </div>
       ))
     }
-  </div>
-</section>
+  </dl>
+</Section>
 
 <style>
   .contact {
-    padding: 40px 24px;
-    border-radius: var(--r-xl);
-    background: var(--primary-container);
-    color: var(--on-primary-container);
-    text-align: center;
-  }
-  .title {
-    font-size: var(--headline-s);
-    font-weight: 400;
-  }
-  .text {
-    margin-top: 8px;
-  }
-  .text :global(.address) {
-    color: inherit;
-    font-weight: 500;
-    margin-left: 4px;
-  }
-  .buttons {
-    margin-top: 24px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
+    margin: 0;
+    display: grid;
     gap: 8px;
   }
-  .buttons :global(.btn-outlined) {
-    color: var(--on-primary-container);
-    border-color: currentColor;
+  .row {
+    display: grid;
+  }
+  @media (min-width: 560px) {
+    .row {
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 16px;
+    }
+  }
+  dt {
+    color: var(--on-surface-variant);
+  }
+  dd {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+  dd :global(.copy) {
+    height: 32px;
+    padding: 0 14px;
+    font-size: var(--label-m);
   }
 </style>
