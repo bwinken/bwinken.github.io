@@ -29,12 +29,18 @@ export interface Role {
   period: string;
 }
 
+/** 經歷裡的一組重點，例如「團隊」「平台與流程」；只有一組時 title 可省略 */
+export interface ExperienceGroup {
+  title?: string;
+  /** 一行一點；用 **兩個星號** 包住的文字會加粗（例如關鍵數字） */
+  points: string[];
+}
+
 export interface Experience {
   org: string;
   period: string;
   roles: Role[];
-  /** 這段經歷的重點，一行一點 */
-  points: string[];
+  groups: ExperienceGroup[];
 }
 
 export interface Education {

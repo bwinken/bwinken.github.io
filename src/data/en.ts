@@ -25,20 +25,33 @@ export const en: LocaleContent = {
         { title: 'Deputy Manager, AI Team Lead', period: '2025 – Present' },
         { title: 'Senior Engineer', period: 'Jul 2023 – 2025' },
       ],
-      points: [
-        'Built the AI team from scratch, now five people; responsible for resources, hiring and technical direction',
-        'Built the internal model-inference service on on-prem GPUs and cloud; used company-wide by several hundred people a day, over 100k requests daily',
-        'Built the data platform and introduced data governance; data grew from a few GB to tens of TB',
-        'Defined the department’s SDLC for taking AI projects from development to production',
-        'Designed and built, solo, a multi-agent QA system over ~70k pages of EDA tool documentation',
-        'Built parsing and retrieval for ~100k pages of technical PDFs, including complex figures, with answers cited to source',
+      groups: [
+        {
+          title: 'Team',
+          points: ['Built the AI team from scratch, now **five people**; responsible for resources, hiring and technical direction'],
+        },
+        {
+          title: 'Platform & process',
+          points: [
+            'Built the internal model-inference service on on-prem GPUs and cloud; used company-wide by **several hundred people** a day, **over 100k requests** daily',
+            'Built the data platform and introduced data governance; data grew from a few GB to **tens of TB**',
+            'Defined the department’s SDLC for taking AI projects from development to production',
+          ],
+        },
+        {
+          title: 'AI applications',
+          points: [
+            'Designed and built, solo, a multi-agent QA system over **~70k pages** of EDA tool documentation',
+            'Built parsing and retrieval for **~100k pages** of technical PDFs, including complex figures, with answers cited to source',
+          ],
+        },
       ],
     },
     {
       org: 'Phison Electronics',
       period: '2022',
       roles: [{ title: 'Intern', period: '2022' }],
-      points: ['Researched training-data reduction for AOI inspection'],
+      groups: [{ points: ['Researched training-data reduction for AOI inspection'] }],
     },
   ],
   education: [

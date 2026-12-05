@@ -4,7 +4,7 @@
  * - 深色／淺色模式切換（記在 localStorage）
  * - 複製 Email ＋ 底部提示
  * - 導覽列：捲動後加底色，分頁跟著目前區塊亮起
- * - 捲動敘事：開場縮小淡出、介紹文字逐字亮起、各區塊捲到才浮現
+ * - 捲動敘事：開場縮小淡出、介紹文字逐字亮起、經歷時間軸跟著捲動填色、各區塊捲到才浮現
  * 使用者設定「減少動態效果」時，動畫都會略過。
  */
 const root = document.documentElement;
@@ -113,6 +113,21 @@ function updateStatement() {
   litCount = count;
 }
 
+/* ---------- 經歷時間軸：線隨捲動填色，經過的圓點亮起 ---------- */
+const timeline = document.querySelector<HTMLElement>('[data-timeline]');
+const timelineDots = timeline ? [...timeline.querySelectorAll<HTMLElement>('.dot')] : [];
+function updateTimeline() {
+  if (!timeline) return;
+  const rect = timeline.getBoundingClientRect();
+  // 畫面高度 60% 的位置當作「目前讀到這裡」
+  const line = window.innerHeight * 0.6;
+  const fill = reduceMotion ? rect.height : Math.min(Math.max(line - rect.top, 0), rect.height);
+  timeline.style.setProperty('--fill', `${fill}px`);
+  for (const dot of timelineDots) {
+    dot.classList.toggle('lit', reduceMotion || dot.getBoundingClientRect().top < line);
+  }
+}
+
 /* ---------- 導覽列 ---------- */
 const topbar = document.querySelector<HTMLElement>('[data-topbar]');
 const tabs = [...document.querySelectorAll<HTMLAnchorElement>('[data-tab]')];
@@ -140,6 +155,7 @@ window.addEventListener(
       updateNav();
       updateHero();
       updateStatement();
+      updateTimeline();
     });
   },
   { passive: true },
@@ -147,3 +163,5 @@ window.addEventListener(
 updateNav();
 updateHero();
 updateStatement();
+updateTimeline();
+window.addEventListener('resize', updateTimeline, { passive: true });
