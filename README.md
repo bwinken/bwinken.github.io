@@ -12,7 +12,7 @@
 | 檔案 | 內容 |
 |---|---|
 | `src/data/shared.ts` | 兩種語言共用：Email、大頭照、GitHub／LinkedIn／Google Scholar 連結（留空的連結不會顯示） |
-| `src/data/zh.ts` | 中文內容：開場、介紹段落、規模數字、經歷、學歷、技能、論文 |
+| `src/data/zh.ts` | 中文內容：開場、介紹段落、規模數字、經歷、技能、學歷、論文 |
 | `src/data/en.ts` | 英文內容（欄位與中文版相同） |
 
 - **大頭照**：把圖片放到 `public/avatar.jpg`，再把 `shared.ts` 的 `avatar` 設為 `'/avatar.jpg'`；設定後會出現在開場姓名上方。

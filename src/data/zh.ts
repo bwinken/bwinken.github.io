@@ -126,7 +126,7 @@ export const zh: LocaleContent = {
   ],
   resume: '',
   ui: {
-    nav: { experience: '經歷', education: '學歷', skills: '技能', contact: '聯絡' },
+    nav: { experience: '經歷', skills: '技能', education: '學歷', contact: '聯絡' },
     experience: '經歷',
     education: '學歷',
     skills: '技能',

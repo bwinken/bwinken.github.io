@@ -13,7 +13,7 @@ interface Props {
 const { locale } = Astro.props;
 const c = content[locale];
 const other: Locale = locale === 'zh' ? 'en' : 'zh';
-const tabs = (['experience', 'education', 'skills', 'contact'] as const).map((id) => ({
+const tabs = (['experience', 'skills', 'education', 'contact'] as const).map((id) => ({
   id,
   label: c.ui.nav[id],
 }));

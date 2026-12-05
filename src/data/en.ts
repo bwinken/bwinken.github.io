@@ -125,7 +125,7 @@ export const en: LocaleContent = {
   ],
   resume: '',
   ui: {
-    nav: { experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact' },
+    nav: { experience: 'Experience', skills: 'Skills', education: 'Education', contact: 'Contact' },
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
