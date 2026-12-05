@@ -4,9 +4,11 @@
  * - 資料是新到舊，這裡反過來排，最早的在最左邊
  * - 每個學位一個圓點；捲到時線由左往右畫出來，圓點依序亮起
  * - 全部同一所學校時，校名（和 logo）只在上方顯示一次
+ * - 下方列出代表論文（publications），右上角連到 Google Scholar 看完整列表
  */
-import { content, type Locale } from '../data';
+import { content, shared, type Locale } from '../data';
 import Section from './Section.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -17,6 +19,10 @@ const c = content[locale];
 const items = [...c.education].reverse();
 const sameSchool = items.every((e) => e.school === items[0]?.school);
 const headLogo = sameSchool ? items.find((e) => e.logo)?.logo : undefined;
+const scholar = shared.links.find((l) => l.label === 'Google Scholar');
+/** 作者列表裡自己的名字加粗 */
+const me = 'Win-Ken Beh';
+const authors = (a: string) => a.split(me);
 ---
 
 <Section title={c.ui.education} id="education" alt>
@@ -46,6 +52,38 @@ const headLogo = sameSchool ? items.find((e) => e.logo)?.logo : undefined;
       ))
     }
   </ol>
+  {
+    c.publications.length > 0 && (
+      <div class="pubs">
+        <div class="pubs-head reveal">
+          <h3 class="pubs-title">{c.ui.publications}</h3>
+          {scholar && (
+            <a class="btn btn-text interactive" href={scholar.href} target="_blank" rel="noopener" title={c.ui.allPublications}>
+              Google Scholar
+              <Icon name="arrow_outward" />
+            </a>
+          )}
+        </div>
+        <ol class="pub-list">
+          {c.publications.map((p) => (
+            <li class="pub reveal">
+              {p.link ? (
+                <a class="pub-title" href={p.link} target="_blank" rel="noopener">
+                  {p.title}
+                </a>
+              ) : (
+                <span class="pub-title">{p.title}</span>
+              )}
+              <p class="pub-meta">
+                {authors(p.authors).map((t, i) => (i > 0 ? [<strong>{me}</strong>, t] : t))}
+              </p>
+              <p class="pub-meta pub-venue">{p.venue}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    )
+  }
 </Section>
 
 <style>
@@ -168,6 +206,56 @@ const headLogo = sameSchool ? items.find((e) => e.logo)?.logo : undefined;
   :global(html[lang^='zh']) .note {
     word-break: keep-all;
     overflow-wrap: anywhere;
+  }
+
+  /* 代表論文 */
+  .pubs {
+    margin-top: clamp(64px, 10vh, 96px);
+  }
+  .pubs-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .pubs-title {
+    font-size: var(--title-l);
+    font-weight: 500;
+  }
+  .pubs-head .btn {
+    margin-right: -12px;
+  }
+  .pubs-head .btn :global(.icon) {
+    margin-left: 0;
+    margin-right: -4px;
+  }
+  .pub {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--outline-variant);
+  }
+  .pub-title {
+    font-size: clamp(16px, 1.5vw, 18px);
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--on-surface);
+  }
+  a.pub-title:hover {
+    color: var(--primary);
+  }
+  .pub-meta {
+    margin-top: 4px;
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
+  }
+  .pub-meta strong {
+    font-weight: 500;
+    color: var(--on-surface);
+  }
+  .pub-venue {
+    margin-top: 0;
+    font-style: italic;
   }
 
   @media print {

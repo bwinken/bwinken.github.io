@@ -92,6 +92,8 @@ export interface LocaleContent {
     education: string;
     skills: string;
     publications: string;
+    /** 連到 Google Scholar 的連結文字 */
+    allPublications: string;
     contact: string;
     contactLead: string;
     scrollHint: string;

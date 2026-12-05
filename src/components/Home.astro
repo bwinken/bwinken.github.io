@@ -8,7 +8,6 @@ import Scale from './Scale.astro';
 import Experience from './Experience.astro';
 import Education from './Education.astro';
 import Skills from './Skills.astro';
-import Publications from './Publications.astro';
 import Contact from './Contact.astro';
 import { content, type Locale } from '../data';
 
@@ -32,7 +31,6 @@ const updated = new Date().toISOString().slice(0, 10);
     <Experience locale={locale} />
     <Education locale={locale} />
     <Skills locale={locale} />
-    <Publications locale={locale} />
     <Contact locale={locale} />
   </main>
   <footer class="container">

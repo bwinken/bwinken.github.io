@@ -65,7 +65,7 @@ export const zh: LocaleContent = {
       school: '國立臺灣大學',
       logo: '/logos/ntu.png',
       period: '2018 – 2023',
-      note: '碩士逕讀博士，研究方向為演算法',
+      note: '碩士逕讀博士，研究方向：穿戴式裝置、生醫訊號處理',
     },
     {
       degree: '電機工程學系 學士',
@@ -80,17 +80,37 @@ export const zh: LocaleContent = {
     { category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
     { category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC'] },
-    { category: '研究', items: ['演算法'] },
+    { category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
   ],
-  // TODO: 從 Google Scholar 補上論文；留空時整個區塊不會顯示
-  publications: [],
+  // 代表論文（顯示在學歷下方）；完整列表連到 Google Scholar
+  publications: [
+    {
+      title: 'Robust PPG-Based Mental Workload Assessment System Using Wearable Devices',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'IEEE Journal of Biomedical and Health Informatics, 2023',
+      link: 'https://access.ee.ntu.edu.tw/files/journals/(2023)Robust_PPG-Based_Mental_Workload_Assessment_System_Using_Wearable_Devices.pdf',
+    },
+    {
+      title: 'Quality-Aware Signal Processing Mechanism of PPG Signal for Long-Term Heart Rate Monitoring',
+      authors: 'Win-Ken Beh, Yu-Chia Yang, An-Yeu (Andy) Wu',
+      venue: 'Sensors, 2024',
+      link: 'https://www.mdpi.com/1424-8220/24/12/3901',
+    },
+    {
+      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'arXiv, 2021',
+      link: 'https://arxiv.org/abs/2111.02561',
+    },
+  ],
   resume: '',
   ui: {
     nav: { experience: '經歷', education: '學歷', skills: '技能', contact: '聯絡' },
     experience: '經歷',
     education: '學歷',
     skills: '技能',
-    publications: '論文',
+    publications: '代表論文',
+    allPublications: '完整論文列表',
     contact: '聯絡',
     contactLead: '歡迎來信聊聊。',
     scrollHint: '往下捲動',

@@ -64,7 +64,7 @@ export const en: LocaleContent = {
       school: 'National Taiwan University',
       logo: '/logos/ntu.png',
       period: '2018 – 2023',
-      note: 'Fast-tracked from M.S. to Ph.D.; research in algorithms',
+      note: 'Fast-tracked from M.S. to Ph.D.; research on biomedical signal processing for wearables',
     },
     {
       degree: 'B.S., Electrical Engineering',
@@ -79,17 +79,37 @@ export const en: LocaleContent = {
     { category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
     { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC'] },
-    { category: 'Research', items: ['Algorithms'] },
+    { category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
   ],
-  // TODO: add papers from Google Scholar; the section is hidden while this is empty
-  publications: [],
+  // Selected papers (shown under Education); the full list links to Google Scholar
+  publications: [
+    {
+      title: 'Robust PPG-Based Mental Workload Assessment System Using Wearable Devices',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'IEEE Journal of Biomedical and Health Informatics, 2023',
+      link: 'https://access.ee.ntu.edu.tw/files/journals/(2023)Robust_PPG-Based_Mental_Workload_Assessment_System_Using_Wearable_Devices.pdf',
+    },
+    {
+      title: 'Quality-Aware Signal Processing Mechanism of PPG Signal for Long-Term Heart Rate Monitoring',
+      authors: 'Win-Ken Beh, Yu-Chia Yang, An-Yeu (Andy) Wu',
+      venue: 'Sensors, 2024',
+      link: 'https://www.mdpi.com/1424-8220/24/12/3901',
+    },
+    {
+      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'arXiv, 2021',
+      link: 'https://arxiv.org/abs/2111.02561',
+    },
+  ],
   resume: '',
   ui: {
     nav: { experience: 'Experience', education: 'Education', skills: 'Skills', contact: 'Contact' },
     experience: 'Experience',
     education: 'Education',
     skills: 'Skills',
-    publications: 'Publications',
+    publications: 'Selected publications',
+    allPublications: 'Full list',
     contact: 'Contact',
     contactLead: 'I’d be glad to hear from you.',
     scrollHint: 'Scroll',
