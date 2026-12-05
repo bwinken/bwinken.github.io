@@ -28,7 +28,7 @@ const c = content[locale];
           <dt>{l.label}</dt>
           <dd>
             <a href={l.href} target="_blank" rel="noopener me">
-              {l.href.replace(/^https?:\/\//, '')}
+              {l.href.replace(/^https?:\/\/(www\.)?/, '')}
             </a>
           </dd>
         </div>

@@ -4,12 +4,12 @@ export const en: LocaleContent = {
   meta: {
     title: 'Win-Ken (Kane) Beh | AI Team Lead, Raydium',
     description:
-      'AI team lead at Raydium, responsible for internal AI applications, model inference and the data platform. PhD, National Taiwan University.',
+      'AI team lead at Raydium with a background in IC design, responsible for internal AI applications, model inference and the data platform. PhD, National Taiwan University.',
   },
   name: 'Win-Ken (Kane) Beh',
   headline: 'AI Team Lead, Raydium',
   summary:
-    'Responsible for internal AI applications, model inference and the data platform. B.S. and direct-entry PhD from National Taiwan University.',
+    'Background in IC design: hands-on with front-end design and familiar with the back-end flow. Now responsible for internal AI applications, model inference and the data platform. B.S. and direct-entry PhD from National Taiwan University.',
   experience: [
     {
       org: 'Raydium Semiconductor',
@@ -45,10 +45,11 @@ export const en: LocaleContent = {
   ],
   skills: [
     { category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
+    { category: 'IC design', items: ['Front-end design', 'Working knowledge of the back-end flow'] },
     { category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
     { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC'] },
-    { category: 'Other', items: ['Algorithms', 'IC design'] },
+    { category: 'Research', items: ['Algorithms'] },
   ],
   // TODO: add papers from Google Scholar; the section is hidden while this is empty
   publications: [],

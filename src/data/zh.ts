@@ -3,12 +3,12 @@ import type { LocaleContent } from './types';
 export const zh: LocaleContent = {
   meta: {
     title: '馬咏治 Win-Ken Beh｜瑞鼎科技 AI 團隊負責人',
-    description: '瑞鼎科技 AI 團隊負責人，負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電子所博士。',
+    description: '瑞鼎科技 AI 團隊負責人，具 IC 設計背景，負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電子所博士。',
   },
   name: '馬咏治',
   altName: 'Win-Ken (Kane) Beh',
   headline: '瑞鼎科技 AI 團隊負責人',
-  summary: '負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電機學士，逕讀臺大電子所博士。',
+  summary: '具 IC 設計背景，熟悉前端設計、了解後端流程；目前負責公司內部的 AI 應用、模型推論服務與資料平台。臺大電機學士，逕讀臺大電子所博士。',
   experience: [
     {
       org: '瑞鼎科技',
@@ -45,10 +45,11 @@ export const zh: LocaleContent = {
   ],
   skills: [
     { category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },
+    { category: 'IC 設計', items: ['熟悉前端設計', '了解後端設計流程'] },
     { category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
     { category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
     { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC'] },
-    { category: '其他', items: ['演算法', 'IC 設計'] },
+    { category: '研究', items: ['演算法'] },
   ],
   // TODO: 從 Google Scholar 補上論文；留空時整個區塊不會顯示
   publications: [],

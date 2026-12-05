@@ -3,8 +3,7 @@
  */
 const allLinks = [
   { label: 'GitHub', href: 'https://github.com/bwinken' },
-  // TODO: 填入 LinkedIn 個人頁網址，例如 'https://www.linkedin.com/in/xxx'（留空就不會顯示）
-  { label: 'LinkedIn', href: '' },
+  { label: 'LinkedIn', href: 'https://www.linkedin.com/in/win-ken-beh' },
   // TODO: 填入 Google Scholar 個人頁網址（留空就不會顯示）
   { label: 'Google Scholar', href: '' },
 ];
