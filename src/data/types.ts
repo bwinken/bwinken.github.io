@@ -114,7 +114,7 @@ export interface LocaleContent {
   lab?: LabRole;
   /** 顯示在學歷下方；留空就不顯示 */
   teaching?: Teaching;
-  /** 履歷 PDF 路徑（放在 public/ 底下），留空就不顯示 */
+  /** 履歷頁的路徑（src/pages/resume.astro 由同一份資料產生），留空就不顯示履歷按鈕 */
   resume?: string;
   ui: {
     nav: { experience: string; education: string; skills: string; contact: string };
@@ -134,6 +134,9 @@ export interface LocaleContent {
     copyEmail: string;
     copied: string;
     resume: string;
+    /** 履歷頁上方的按鈕 */
+    printResume: string;
+    backToSite: string;
     photoAlt: string;
     switchLanguage: string;
     toggleTheme: string;

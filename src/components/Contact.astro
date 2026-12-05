@@ -21,6 +21,14 @@ const c = content[locale];
     <div class="buttons reveal no-print">
       <CopyEmail locale={locale} class="btn-outlined" />
       {
+        c.resume && (
+          <a class="btn btn-outlined interactive" href={c.resume} target="_blank" rel="noopener">
+            <Icon name="description" />
+            {c.ui.resume}
+          </a>
+        )
+      }
+      {
         shared.links.map((l) => (
           <a class="btn btn-outlined interactive" href={l.href} target="_blank" rel="noopener me">
             {l.label}

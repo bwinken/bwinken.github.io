@@ -1,0 +1,373 @@
+---
+/**
+ * 履歷頁：和首頁用同一份資料（src/data/{zh,en}.ts），改了內容兩邊一起更新。
+ * - 螢幕上是一張 A4 紙，上方有「回到網站」「列印／存成 PDF」
+ * - 列印時只印紙張本身，固定白底黑字
+ * - 技能只列有內容的層；**粗體** 照樣加粗
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EmailLink from './EmailLink.astro';
+import Icon from './Icon.astro';
+import { content, locales, shared, type Locale } from '../data';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const zh = locale === 'zh';
+const sep = zh ? '、' : ', ';
+const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g);
+const current = c.experience[0]?.roles[0]?.title;
+const paths = { zh: content.zh.resume || '/resume/', en: content.en.resume || '/en/resume/' };
+const title = `${c.ui.resume} · ${c.altName ? `${c.name} ${c.altName}` : c.name}`;
+const shortUrl = (href: string) => href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const layers = c.skills.layers.filter((g) => g.items.length);
+---
+
+<BaseLayout locale={locale} title={title} paths={paths}>
+  <div class="toolbar">
+    <a class="btn btn-text" href={locales[locale].path}>{c.ui.backToSite}</a>
+    <button class="btn btn-filled" type="button" data-print>
+      <Icon name="description" />
+      {c.ui.printResume}
+    </button>
+  </div>
+
+  <article class="paper">
+    <header class="head">
+      <h1 class="name">
+        {c.name}
+        {c.altName && <span class="alt">{c.altName}</span>}
+      </h1>
+      {current && <p class="role">{current}</p>}
+      <p class="contact">
+        <EmailLink showAddress />
+        {
+          shared.links.map((l) => (
+            <>
+              <span class="dot" aria-hidden="true">·</span>
+              <a href={l.href}>{l.label === 'Google Scholar' ? 'Google Scholar' : shortUrl(l.href)}</a>
+            </>
+          ))
+        }
+      </p>
+      <p class="summary">{c.meta.description}</p>
+    </header>
+
+    <section>
+      <h2>{c.ui.experience}</h2>
+      {
+        c.experience.map((e) => (
+          <div class="item">
+            <div class="row">
+              <h3>
+                {e.org}
+                {e.roles.length === 1 && <span class="sub">{e.roles[0].title}</span>}
+              </h3>
+              <span class="when">{e.period}</span>
+            </div>
+            {e.roles.length > 1 && <ul class="roles">
+              {e.roles.map((r) => (
+                <li>
+                  <span>{r.title}</span>
+                  <span class="when">{r.period}</span>
+                </li>
+              ))}
+            </ul>}
+            <ul class="bullets">
+              {e.groups.flatMap((g) => g.points).map((p) => (
+                <li>{rich(p).map((t, i) => (i % 2 ? <strong>{t}</strong> : t))}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </section>
+
+    <section>
+      <h2>{c.ui.skills}</h2>
+      <dl class="skills">
+        {
+          [...layers, c.skills.across].map((g) => (
+            <div>
+              <dt>{g.category}</dt>
+              <dd>{g.items.join(sep)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section>
+      <h2>{c.ui.education}</h2>
+      {
+        c.education.map((e) => (
+          <div class="item">
+            <div class="row">
+              <h3>
+                {e.school}
+                <span class="sub">{e.degree}</span>
+              </h3>
+              <span class="when">{e.period}</span>
+            </div>
+            {e.note && <p class="note">{e.note}</p>}
+          </div>
+        ))
+      }
+      {
+        c.lab && (
+          <div class="item">
+            <h3>{c.ui.lab}</h3>
+            <p class="note">
+              {c.lab.summary}
+              {zh
+                ? c.lab.stats.map((s) => `${s.label} ${s.value}`).join('、') + '。'
+                : ' ' + c.lab.stats.map((s) => `${s.value} ${s.label}`).join(', ') + '.'}
+            </p>
+          </div>
+        )
+      }
+      {
+        c.teaching && (
+          <div class="item">
+            <h3>{c.ui.teaching}</h3>
+            <p class="note">
+              {c.teaching.summary}
+              {zh ? '課程：' : ' Courses: '}
+              {c.teaching.courses.map((t) => t.name).join(sep)}
+              {zh ? '。' : '.'}
+            </p>
+          </div>
+        )
+      }
+    </section>
+
+    {
+      c.publications.length > 0 && (
+        <section>
+          <h2>{c.ui.publications}</h2>
+          <ol class="pubs">
+            {c.publications.map((p) => (
+              <li>
+                {p.link ? <a href={p.link}>{p.title}</a> : p.title}
+                <span class="meta">
+                  {p.authors.split('Win-Ken Beh').map((a, i) => (i ? [<strong>Win-Ken Beh</strong>, a] : a))}
+                  {' · '}
+                  <em>{p.venue}</em>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>
+
+<script>
+  document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+</script>
+
+<style>
+  /* 履歷固定淺色：紙就是白的 */
+  :global(body) {
+    background: var(--surface-container);
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    max-width: 210mm;
+    margin: 0 auto;
+    padding: 16px 0;
+  }
+  .paper {
+    --ink: #1f1f1f;
+    --muted: #5e5e5e;
+    --line: #dcdcdc;
+    --accent: #0b57d0;
+    box-sizing: border-box;
+    max-width: 210mm;
+    min-height: 297mm;
+    margin: 0 auto 48px;
+    padding: 18mm 18mm 16mm;
+    background: #fff;
+    color: var(--ink);
+    border-radius: 8px;
+    box-shadow: var(--shadow-2, 0 1px 3px rgb(0 0 0 / 0.15));
+    font-size: 9.6pt;
+    line-height: 1.48;
+  }
+  @media (max-width: 820px) {
+    .toolbar {
+      padding: 12px 16px;
+    }
+    .paper {
+      min-height: 0;
+      padding: 28px 22px;
+      border-radius: 0;
+    }
+  }
+  /* EmailLink 是別的元件，要用 :global 才套得到 */
+  .paper :global(a) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .head {
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--ink);
+  }
+  .name {
+    font-size: 22pt;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .alt {
+    margin-left: 0.5em;
+    font-size: 14pt;
+    font-weight: 400;
+    color: var(--muted);
+  }
+  .role {
+    margin-top: 4px;
+    font-size: 12pt;
+    color: var(--accent);
+    font-weight: 500;
+  }
+  .contact {
+    margin-top: 6px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 8px;
+    font-size: 9.5pt;
+    color: var(--muted);
+  }
+  .summary {
+    margin-top: 8px;
+  }
+
+  section {
+    margin-top: 10px;
+  }
+  h2 {
+    margin-bottom: 5px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid var(--line);
+    font-size: 11pt;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--accent);
+    text-transform: uppercase;
+  }
+  h3 {
+    font-size: 11pt;
+    font-weight: 600;
+  }
+  .sub {
+    margin-left: 0.6em;
+    font-weight: 400;
+  }
+  .item + .item {
+    margin-top: 6px;
+  }
+  .row,
+  .roles li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .when {
+    flex: none;
+    font-size: 9.5pt;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .roles {
+    margin-top: 1px;
+    color: var(--muted);
+  }
+  .bullets {
+    margin-top: 3px;
+    padding-left: 1.2em;
+    list-style: disc;
+  }
+  .bullets li + li {
+    margin-top: 1px;
+  }
+  /* 「10 萬次」這種數字不要拆開 */
+  :global(html[lang^='zh']) .paper strong {
+    white-space: nowrap;
+  }
+  .note {
+    margin-top: 1px;
+  }
+  :global(html[lang^='zh']) .paper :is(li, p, dd) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .skills {
+    display: grid;
+    gap: 1px;
+  }
+  .skills div {
+    display: grid;
+    grid-template-columns: 7.5em 1fr;
+    gap: 8px;
+  }
+  .skills dt {
+    font-weight: 600;
+  }
+  .skills dd {
+    margin: 0;
+  }
+
+  .pubs {
+    padding-left: 1.4em;
+    list-style: decimal;
+  }
+  .pubs li + li {
+    margin-top: 3px;
+  }
+  .pubs .meta {
+    display: block;
+    font-size: 9.5pt;
+    color: var(--muted);
+  }
+
+  @page {
+    size: A4;
+    margin: 10mm 14mm;
+  }
+  @media print {
+    :global(body) {
+      background: #fff;
+    }
+    .toolbar {
+      display: none;
+    }
+    .paper {
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    .item,
+    .pubs li {
+      break-inside: avoid;
+    }
+    h2 {
+      break-after: avoid;
+    }
+  }
+</style>
