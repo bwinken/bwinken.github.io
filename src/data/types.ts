@@ -57,9 +57,7 @@ export interface LocaleContent {
   name: string;
   /** 大名旁邊的另一種寫法（例如中文版放英文名），選填 */
   altName?: string;
-  /** 姓名上方的小字（職稱） */
-  headline: string;
-  /** 開場姓名下方的標語 */
+  /** 開場姓名下方的一行小字，講自己是什麼樣的人 */
   tagline: string;
   /** 開場後的一段話，捲動時會逐字亮起 */
   statement: string;
