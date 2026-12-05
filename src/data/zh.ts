@@ -12,7 +12,7 @@ export const zh: LocaleContent = {
     '從 IC 設計走到 AI。熟悉前端設計、了解後端流程，現在在 IC 設計公司帶領 AI 團隊，負責內部的 AI 應用、模型推論服務與資料平台。',
   scaleTitle: '從零開始，到全公司都在用。',
   highlights: [
-    { icon: 'group', value: '5 人', label: 'AI 團隊，從零組建' },
+    { icon: 'category', value: '5 人', label: '跨領域 AI 團隊，從零組建' },
     { icon: 'domain', value: '數百人', label: '每天使用自建的推論服務' },
     { icon: 'monitoring', value: '10 萬+', label: '每日推論請求' },
     { icon: 'database', value: '數十 TB', label: '資料平台規模，從數 GB 起步' },

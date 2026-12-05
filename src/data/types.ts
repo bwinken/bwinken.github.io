@@ -10,7 +10,7 @@ export type IconName =
   | 'description'
   | 'arrow_outward'
   | 'keyboard_arrow_down'
-  | 'group'
+  | 'category'
   | 'domain'
   | 'monitoring'
   | 'database';
