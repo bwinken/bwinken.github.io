@@ -63,10 +63,16 @@ export const zh: LocaleContent = {
     {
       degree: '電子工程學研究所 博士',
       school: '國立臺灣大學',
+      logo: '/logos/ntu.png',
       period: '2018 – 2023',
       note: '碩士逕讀博士，研究方向為演算法',
     },
-    { degree: '電機工程學系 學士', school: '國立臺灣大學', period: '2014 – 2018' },
+    {
+      degree: '電機工程學系 學士',
+      school: '國立臺灣大學',
+      logo: '/logos/ntu.png',
+      period: '2014 – 2018',
+    },
   ],
   skills: [
     { category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },

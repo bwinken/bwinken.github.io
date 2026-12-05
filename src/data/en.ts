@@ -62,10 +62,16 @@ export const en: LocaleContent = {
     {
       degree: 'Ph.D., Electronics Engineering',
       school: 'National Taiwan University',
+      logo: '/logos/ntu.png',
       period: '2018 – 2023',
       note: 'Fast-tracked from M.S. to Ph.D.; research in algorithms',
     },
-    { degree: 'B.S., Electrical Engineering', school: 'National Taiwan University', period: '2014 – 2018' },
+    {
+      degree: 'B.S., Electrical Engineering',
+      school: 'National Taiwan University',
+      logo: '/logos/ntu.png',
+      period: '2014 – 2018',
+    },
   ],
   skills: [
     { category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
