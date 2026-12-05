@@ -92,7 +92,7 @@ export const en: LocaleContent = {
   },
   // Teaching (shown under Education)
   teaching: {
-    summary: 'Teaching assistant in graduate school: prepared course materials and taught class sessions.',
+    summary: 'Teaching assistant in graduate school: prepared course materials, taught class sessions, designed homework and exams, and ran lab sessions with hands-on Verilog guidance.',
     courses: [
       { name: 'Switching Circuits and Logic Design' },
       { name: 'Digital System Design (DSD)' },

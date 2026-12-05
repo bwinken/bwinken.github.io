@@ -92,9 +92,8 @@ export const zh: LocaleContent = {
     ],
   },
   // 助教經驗（顯示在學歷下方）
-  // TODO: 若還有其他工作內容（例如作業、考試設計、實驗課指導）可補在 summary
   teaching: {
-    summary: '研究所期間擔任以下課程助教，負責教材製作與課堂授課。',
+    summary: '研究所期間擔任以下課程助教，負責教材製作、課堂授課、作業與考題設計，並帶領實驗課與 Verilog 實作指導。',
     courses: [
       { name: '邏輯設計與交換電路', note: 'Switching Circuits and Logic Design' },
       { name: '數位系統設計', note: 'Digital System Design (DSD)' },
