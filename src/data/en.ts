@@ -81,8 +81,14 @@ export const en: LocaleContent = {
     { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC'] },
     { category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
   ],
-  // Selected papers (shown under Education); the full list links to Google Scholar
+  // Selected papers (shown under Education), ordered by Google Scholar citations; the full list links to Google Scholar
   publications: [
+    {
+      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'arXiv, 2021',
+      link: 'https://arxiv.org/abs/2111.02561',
+    },
     {
       title: 'Robust PPG-Based Mental Workload Assessment System Using Wearable Devices',
       authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
@@ -94,12 +100,6 @@ export const en: LocaleContent = {
       authors: 'Win-Ken Beh, Yu-Chia Yang, An-Yeu (Andy) Wu',
       venue: 'Sensors, 2024',
       link: 'https://www.mdpi.com/1424-8220/24/12/3901',
-    },
-    {
-      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
-      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
-      venue: 'arXiv, 2021',
-      link: 'https://arxiv.org/abs/2111.02561',
     },
   ],
   resume: '',

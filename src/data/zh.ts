@@ -82,8 +82,14 @@ export const zh: LocaleContent = {
     { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC'] },
     { category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
   ],
-  // 代表論文（顯示在學歷下方）；完整列表連到 Google Scholar
+  // 代表論文（顯示在學歷下方），依 Google Scholar 引用數排序；完整列表連到 Google Scholar
   publications: [
+    {
+      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
+      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
+      venue: 'arXiv, 2021',
+      link: 'https://arxiv.org/abs/2111.02561',
+    },
     {
       title: 'Robust PPG-Based Mental Workload Assessment System Using Wearable Devices',
       authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
@@ -95,12 +101,6 @@ export const zh: LocaleContent = {
       authors: 'Win-Ken Beh, Yu-Chia Yang, An-Yeu (Andy) Wu',
       venue: 'Sensors, 2024',
       link: 'https://www.mdpi.com/1424-8220/24/12/3901',
-    },
-    {
-      title: 'MAUS: A Dataset for Mental Workload Assessment on N-back Task Using Wearable Sensor',
-      authors: 'Win-Ken Beh, Yi-Hsuan Wu, An-Yeu (Andy) Wu',
-      venue: 'arXiv, 2021',
-      link: 'https://arxiv.org/abs/2111.02561',
     },
   ],
   resume: '',
