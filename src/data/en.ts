@@ -20,8 +20,7 @@ export const en: LocaleContent = {
   experience: [
     {
       org: 'Raydium Semiconductor',
-      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/raydium.svg'
-      logo: '',
+      logo: '/logos/raydium.svg',
       period: 'Jul 2023 – Present',
       roles: [
         { title: 'Deputy Manager, AI Team Lead', period: '2026 – Present' },

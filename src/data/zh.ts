@@ -20,8 +20,7 @@ export const zh: LocaleContent = {
   experience: [
     {
       org: '瑞鼎科技',
-      // TODO: 把 logo 檔放到 public/logos/ 後填上路徑，例如 '/logos/raydium.svg'
-      logo: '',
+      logo: '/logos/raydium.svg',
       period: '2023.07 – 現在',
       roles: [
         { title: '副理・AI 團隊負責人', period: '2026 – 現在' },

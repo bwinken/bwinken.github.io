@@ -27,7 +27,11 @@ const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g);
           <span class="dot dot-job" aria-hidden="true" />
           <div class="meta reveal">
             <div class="org-row">
-              {e.logo && <img class="logo" src={e.logo} alt="" loading="lazy" decoding="async" />}
+              {e.logo && (
+                <span class="logo-box">
+                  <img class="logo" src={e.logo} alt="" loading="lazy" decoding="async" />
+                </span>
+              )}
               <h3 class="org">{e.org}</h3>
             </div>
             {e.roles.length > 1 ? (
@@ -177,21 +181,36 @@ const rich = (s: string) => s.split(/\*\*(.+?)\*\*/g);
     }
   }
 
+  /* logo 在公司名稱上方；這一行的高度和公司名稱一樣，時間軸的大圓點會對齊它 */
   .org-row {
     display: flex;
+    flex-direction: column;
     align-items: flex-start;
-    gap: 16px;
+    gap: 10px;
   }
-  /* logo 放在白底小方塊裡，深色模式也看得清楚；高度等於公司名稱一行，跟圓點對齊 */
-  .logo {
-    flex: none;
-    width: calc(var(--org-size) * 1.3);
+  .logo-box {
+    display: flex;
+    align-items: center;
     height: calc(var(--org-size) * 1.3);
-    padding: 5px;
-    object-fit: contain;
+  }
+  .logo {
+    display: block;
+    height: clamp(24px, 2.4vw, 30px);
+    width: auto;
+    max-width: 200px;
+  }
+  /* 深色模式：logo 多半是為白底設計的，墊一塊白底 */
+  :global(:root[data-theme='dark']) .logo-box {
+    padding: 0 12px;
     background: #fff;
-    border: 1px solid var(--outline-variant);
-    border-radius: var(--r-m);
+    border-radius: var(--r-s);
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .logo-box {
+      padding: 0 12px;
+      background: #fff;
+      border-radius: var(--r-s);
+    }
   }
   .org {
     font-size: var(--org-size);
