@@ -75,12 +75,12 @@ export const zh: LocaleContent = {
     },
   ],
   skills: [
-    { category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },
-    { category: 'IC 設計', items: ['熟悉前端設計', '了解後端設計流程'] },
-    { category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
-    { category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
-    { category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
+    { icon: 'neurology', category: 'AI', items: ['LLM 應用', 'RAG', '多 Agent 系統', '文件解析'] },
+    { icon: 'cloud', category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
+    { icon: 'groups', category: '管理', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
+    { icon: 'code', category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
+    { icon: 'memory', category: 'IC 設計', items: ['熟悉前端設計', '了解後端設計流程'] },
+    { icon: 'science', category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
   ],
   // 實驗室管理與計畫（顯示在學歷下方）
   lab: {

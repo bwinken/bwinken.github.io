@@ -74,12 +74,12 @@ export const en: LocaleContent = {
     },
   ],
   skills: [
-    { category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
-    { category: 'IC design', items: ['Front-end design', 'Working knowledge of the back-end flow'] },
-    { category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
-    { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC', 'Project proposals & delivery'] },
-    { category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
+    { icon: 'neurology', category: 'AI', items: ['LLM applications', 'RAG', 'Multi-agent systems', 'Document parsing'] },
+    { icon: 'cloud', category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
+    { icon: 'groups', category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC', 'Project proposals & delivery'] },
+    { icon: 'code', category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
+    { icon: 'memory', category: 'IC design', items: ['Front-end design', 'Back-end flow (familiar)'] },
+    { icon: 'science', category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
   ],
   // Lab management and research projects (shown under Education)
   lab: {

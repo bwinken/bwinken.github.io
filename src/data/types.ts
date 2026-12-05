@@ -13,7 +13,7 @@ export type IconName =
   | 'category'
   | 'domain'
   | 'monitoring'
-  | 'database';
+  | 'database' | 'neurology' | 'memory' | 'cloud' | 'code' | 'groups' | 'science';
 
 /** 「規模」區塊的大數字 */
 export interface Highlight {
@@ -55,6 +55,7 @@ export interface Education {
 }
 
 export interface SkillGroup {
+  icon: IconName;
   category: string;
   items: string[];
 }
@@ -64,7 +65,7 @@ export interface LabRole {
   /** 一句話說明角色與做的事 */
   summary: string;
   /** 幾個關鍵數字，例如「3+ 產學合作計畫提案」 */
-  stats: Highlight[];
+  stats: { value: string; label: string }[];
 }
 
 /** 助教／教學經驗 */

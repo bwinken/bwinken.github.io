@@ -1,6 +1,10 @@
 ---
-/** 技能：每類一列，捲動時依序浮現 */
+/**
+ * 技能：每類一張卡片（圖示＋類別＋一顆顆 chip），捲動時依序浮現。
+ * 寬螢幕三欄、平板兩欄、手機一欄。
+ */
 import { content, type Locale } from '../data';
+import Icon from './Icon.astro';
 import Section from './Section.astro';
 
 interface Props {
@@ -9,49 +13,103 @@ interface Props {
 
 const { locale } = Astro.props;
 const c = content[locale];
-const sep = locale === 'zh' ? '、' : ', ';
 ---
 
 <Section title={c.ui.skills} id="skills">
-  <dl class="skills">
+  <ul class="skills">
     {
-      c.skills.map((g) => (
-        <div class="row reveal">
-          <dt>{g.category}</dt>
-          <dd>{g.items.join(sep)}</dd>
-        </div>
+      c.skills.map((g, i) => (
+        <li class="card reveal" style={`--d: ${(i % 3) * 120}ms`}>
+          <h3 class="head">
+            <span class="badge">
+              <Icon name={g.icon} />
+            </span>
+            {g.category}
+          </h3>
+          <ul class="chips">
+            {g.items.map((item) => (
+              <li class="chip">{item}</li>
+            ))}
+          </ul>
+        </li>
       ))
     }
-  </dl>
+  </ul>
 </Section>
 
 <style>
   .skills {
-    margin: 0;
     display: grid;
+    gap: 16px;
   }
-  .row {
-    display: grid;
-    gap: 6px;
-    padding: 24px 0;
-    border-top: 1px solid var(--outline-variant);
-  }
-  .row:last-child {
-    border-bottom: 1px solid var(--outline-variant);
-  }
-  @media (min-width: 760px) {
-    .row {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
-      gap: 64px;
-      align-items: baseline;
+  @media (min-width: 640px) {
+    .skills {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
-  dt {
-    font-size: var(--body-l);
-    color: var(--on-surface-variant);
+  @media (min-width: 1040px) {
+    .skills {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
   }
-  dd {
-    margin: 0;
-    font-size: clamp(18px, 2vw, 22px);
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 24px;
+    border-radius: var(--r-l);
+    background: var(--surface);
+  }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: var(--title-m);
+    font-weight: 500;
+  }
+  .badge {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 14px;
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+  }
+  .badge :global(.icon) {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  /* 每個技能一顆 chip，整顆不拆行（中文也不會被切成「資／料」） */
+  .chip {
+    max-width: 100%;
+    padding: 6px 12px;
+    border: 1px solid var(--outline-variant);
+    border-radius: 8px;
+    font-size: var(--body-m);
+    line-height: 1.4;
+    color: var(--on-surface);
+  }
+  :global(html[lang^='zh']) .chip {
+    word-break: keep-all;
+  }
+
+  @media print {
+    .card {
+      padding: 12px 0;
+    }
+    .badge {
+      display: none;
+    }
   }
 </style>
