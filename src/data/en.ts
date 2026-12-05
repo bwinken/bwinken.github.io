@@ -8,7 +8,7 @@ export const en: LocaleContent = {
   },
   name: 'Win-Ken (Kane) Beh',
   intro: [
-    'I lead the AI team at Raydium, currently five people. We started from nothing: I made the case for resources, hired the team and set its technical direction. The team owns our internal AI applications, a self-hosted inference service that runs on-prem and across multiple clouds, and a lakehouse data platform with data governance. The data on that platform has grown from a few gigabytes to tens of terabytes.',
+    'I lead the AI team at Raydium, currently five people. The team started from nothing; I secured the resources and headcount and set the direction. We began by building AI applications, found that data was the bottleneck, and built a lakehouse data platform with data governance. Then the bottleneck moved to how we shipped, so I set up an SDLC for the department. Today our self-hosted inference service, running on-prem and across multiple clouds, is used across the company: several hundred daily users and over 100,000 requests a day.',
     'I studied Electrical Engineering at National Taiwan University and went straight from my bachelor’s into the PhD program at NTU’s Graduate Institute of Electronics Engineering, researching algorithms, and I have a background in IC design. After graduating I moved into AI, joining Raydium as a Senior Engineer in 2023 and leading its AI team since 2025.',
   ],
   experience: [
@@ -17,11 +17,11 @@ export const en: LocaleContent = {
       org: 'Raydium',
       period: 'Jul 2023 – Present',
       highlights: [
-        'Joined as a Senior Engineer in 2023; leading the AI team since 2025 (now five people)',
-        'Built the team from scratch: secured resources, hired, and set its technical direction and development process (SDLC)',
-        'Built a lakehouse data platform and data governance; data has grown from a few GB to tens of TB',
-        'Built an in-house inference service on a hybrid on-prem + multi-cloud architecture',
-        'Develop AI applications, including multi-agent document QA and agentic RAG',
+        'Joined as a Senior Engineer in 2023; leading the AI team since 2025, built from scratch to five people',
+        'Started with AI applications: multi-agent document QA and agentic RAG',
+        'Found data was the bottleneck; built a lakehouse platform and data governance, growing from a few GB to tens of TB',
+        'When the bottleneck moved to the development process, set up an SDLC for the department',
+        'Self-hosted inference (on-prem + multi-cloud) used company-wide: several hundred daily users, 100k+ requests a day and still growing fast',
       ],
     },
     {
@@ -62,7 +62,7 @@ export const en: LocaleContent = {
     {
       title: 'In-house inference service',
       meta: 'Platform',
-      description: 'A self-hosted model inference service with a hybrid architecture, running on on-prem GPUs and multiple clouds.',
+      description: 'A self-hosted model inference service running on on-prem GPUs and multiple clouds. Used across the company by several hundred people a day, handling over 100,000 requests daily, and usage is still growing fast.',
       figure: 'inference',
     },
     {
