@@ -78,9 +78,18 @@ export const en: LocaleContent = {
     { category: 'IC design', items: ['Front-end design', 'Working knowledge of the back-end flow'] },
     { category: 'Platform & data', items: ['Model inference', 'Hybrid-cloud deployment', 'Data platforms', 'Data governance', 'GPU resource management'] },
     { category: 'Development', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC'] },
+    { category: 'Leadership', items: ['Team building', 'Technical planning', 'SDLC', 'Project proposals & delivery'] },
     { category: 'Research', items: ['Biomedical signal processing', 'Wearables'] },
   ],
+  // Lab management and research projects (shown under Education)
+  lab: {
+    summary: 'Lab manager during the Ph.D.: contributed to project proposals, coordinated project execution and organized the work of graduate students.',
+    stats: [
+      { value: '3+', label: 'industry–academia project proposals' },
+      { value: '2+', label: 'MOST-funded research projects' },
+      { value: '3–5', label: 'graduate students led' },
+    ],
+  },
   // Teaching (shown under Education)
   teaching: {
     summary: 'Teaching assistant in graduate school: prepared course materials and taught class sessions.',
@@ -118,6 +127,7 @@ export const en: LocaleContent = {
     education: 'Education',
     skills: 'Skills',
     publications: 'Selected publications',
+    lab: 'Lab management & projects',
     teaching: 'Teaching',
     allPublications: 'Full list',
     contact: 'Contact',

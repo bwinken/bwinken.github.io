@@ -59,6 +59,14 @@ export interface SkillGroup {
   items: string[];
 }
 
+/** 研究所時的實驗室管理與計畫經驗 */
+export interface LabRole {
+  /** 一句話說明角色與做的事 */
+  summary: string;
+  /** 幾個關鍵數字，例如「3+ 產學合作計畫提案」 */
+  stats: Highlight[];
+}
+
 /** 助教／教學經驗 */
 export interface Teaching {
   /** 一句話說明角色與工作內容 */
@@ -92,6 +100,8 @@ export interface LocaleContent {
   skills: SkillGroup[];
   publications: Publication[];
   /** 顯示在學歷下方；留空就不顯示 */
+  lab?: LabRole;
+  /** 顯示在學歷下方；留空就不顯示 */
   teaching?: Teaching;
   /** 履歷 PDF 路徑（放在 public/ 底下），留空就不顯示 */
   resume?: string;
@@ -101,6 +111,7 @@ export interface LocaleContent {
     education: string;
     skills: string;
     publications: string;
+    lab: string;
     teaching: string;
     /** 連到 Google Scholar 的連結文字 */
     allPublications: string;

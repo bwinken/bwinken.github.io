@@ -4,7 +4,7 @@
  * - 資料是新到舊，這裡反過來排，最早的在最左邊
  * - 每個學位一個圓點；捲到時線由左往右畫出來，圓點依序亮起
  * - 全部同一所學校時，校名（和 logo）只在上方顯示一次
- * - 下方依序是助教經驗（teaching）和代表論文（publications），論文右上角連到 Google Scholar
+ * - 下方依序是實驗室管理（lab）、助教經驗（teaching）和代表論文（publications），論文右上角連到 Google Scholar
  */
 import { content, shared, type Locale } from '../data';
 import Section from './Section.astro';
@@ -53,17 +53,35 @@ const authors = (a: string) => a.split(me);
     }
   </ol>
   {
+    c.lab && (
+      <div class="sub">
+        <div class="sub-head reveal">
+          <h3 class="sub-title">{c.ui.lab}</h3>
+        </div>
+        <p class="sub-summary reveal">{c.lab.summary}</p>
+        <ul class="cards">
+          {c.lab.stats.map((k, i) => (
+            <li class="card reveal" style={`--d:${i * 100}ms`}>
+              <span class="stat-value">{k.value}</span>
+              <span class="card-note">{k.label}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    )
+  }
+  {
     c.teaching && (
       <div class="sub">
         <div class="sub-head reveal">
           <h3 class="sub-title">{c.ui.teaching}</h3>
         </div>
-        <p class="teach-summary reveal">{c.teaching.summary}</p>
-        <ul class="courses">
+        <p class="sub-summary reveal">{c.teaching.summary}</p>
+        <ul class="cards">
           {c.teaching.courses.map((k, i) => (
-            <li class="course reveal" style={`--d:${i * 100}ms`}>
-              <span class="course-name">{k.name}</span>
-              {k.note && <span class="course-note">{k.note}</span>}
+            <li class="card reveal" style={`--d:${i * 100}ms`}>
+              <span class="card-name">{k.name}</span>
+              {k.note && <span class="card-note">{k.note}</span>}
             </li>
           ))}
         </ul>
@@ -251,21 +269,21 @@ const authors = (a: string) => a.split(me);
     margin-right: -4px;
   }
 
-  .teach-summary {
+  .sub-summary {
     margin-top: 16px;
     color: var(--on-surface-variant);
   }
-  .courses {
+  .cards {
     margin-top: 20px;
     display: grid;
     gap: 12px;
   }
   @media (min-width: 760px) {
-    .courses {
+    .cards {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
-  .course {
+  .card {
     display: flex;
     flex-direction: column;
     gap: 2px;
@@ -273,12 +291,22 @@ const authors = (a: string) => a.split(me);
     border-radius: var(--r-l);
     background: var(--surface);
   }
-  .course-name {
+  .card-name {
     font-size: clamp(16px, 1.5vw, 18px);
     font-weight: 500;
     line-height: 1.45;
   }
-  .course-note {
+  .stat-value {
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 500;
+    line-height: 1.15;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  :global(html[lang^='zh']) .stat-value {
+    font-weight: 600;
+  }
+  .card-note {
     font-size: var(--body-m);
     color: var(--on-surface-variant);
   }

@@ -79,9 +79,18 @@ export const zh: LocaleContent = {
     { category: 'IC 設計', items: ['熟悉前端設計', '了解後端設計流程'] },
     { category: '平台與資料', items: ['模型推論服務', '混合雲部署', '資料平台', '資料治理', 'GPU 資源管理'] },
     { category: '開發', items: ['Python', 'PyTorch', 'FastAPI', 'Docker'] },
-    { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC'] },
+    { category: '管理', items: ['團隊組建', '技術規劃', 'SDLC', '計畫提案與執行'] },
     { category: '研究', items: ['生醫訊號處理', '穿戴式裝置'] },
   ],
+  // 實驗室管理與計畫（顯示在學歷下方）
+  lab: {
+    summary: '博士班期間擔任實驗室 Lab Manager，參與計畫提案，並統籌計畫執行與研究生分工。',
+    stats: [
+      { value: '3+', label: '產學合作計畫提案' },
+      { value: '2+', label: '科技部計畫' },
+      { value: '3–5 人', label: '帶領研究生' },
+    ],
+  },
   // 助教經驗（顯示在學歷下方）
   // TODO: 若還有其他工作內容（例如作業、考試設計、實驗課指導）可補在 summary
   teaching: {
@@ -120,6 +129,7 @@ export const zh: LocaleContent = {
     education: '學歷',
     skills: '技能',
     publications: '代表論文',
+    lab: '實驗室管理與計畫',
     teaching: '助教經驗',
     allPublications: '完整論文列表',
     contact: '聯絡',
