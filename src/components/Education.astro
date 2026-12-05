@@ -1,7 +1,8 @@
 ---
-/** 學歷 */
+/** 學歷：一張卡片，每個學位一列 */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -12,18 +13,21 @@ const c = content[locale];
 ---
 
 <Section title={c.ui.education} id="education">
-  <ol class="edu">
+  <ol class="edu card reveal">
     {
       c.education.map((e) => (
-        <li>
-          <div class="row">
-            <h3 class="degree">
-              <span class="nowrap">{e.degree}</span>
-              <span class="school">{e.school}</span>
-            </h3>
-            <span class="period">{e.period}</span>
+        <li class="row">
+          <span class="logo">
+            <Icon name="school" />
+          </span>
+          <div class="text">
+            <div class="line">
+              <h3 class="degree">{e.degree}</h3>
+              <span class="period">{e.period}</span>
+            </div>
+            <p class="school">{e.school}</p>
+            {e.note && <p class="note">{e.note}</p>}
           </div>
-          {e.note && <p class="note">{e.note}</p>}
         </li>
       ))
     }
@@ -32,31 +36,49 @@ const c = content[locale];
 
 <style>
   .edu {
-    display: grid;
-    gap: var(--space-3);
+    padding: 8px 24px;
   }
   .row {
+    display: flex;
+    gap: 16px;
+    padding: 16px 0;
+  }
+  .row + .row {
+    border-top: 1px solid var(--outline-variant);
+  }
+  .logo {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: var(--r-m);
+    background: var(--surface-container-high);
+    color: var(--on-surface-variant);
+    flex: none;
+  }
+  .text {
+    flex: 1;
+    min-width: 0;
+  }
+  .line {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: baseline;
-    gap: 0 var(--space-3);
+    gap: 0 16px;
   }
   .degree {
-    font-size: var(--fs-body);
-    font-weight: 700;
+    font-size: var(--title-m);
+    font-weight: 500;
   }
-  .nowrap {
-    white-space: nowrap;
+  .period {
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
+    font-variant-numeric: tabular-nums;
   }
-  .school {
-    margin-left: 10px;
-    white-space: nowrap;
-    font-weight: 400;
-    color: var(--muted);
-  }
+  .school,
   .note {
-    font-size: var(--fs-meta);
-    color: var(--muted);
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
   }
 </style>

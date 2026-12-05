@@ -1,8 +1,9 @@
 ---
-/** 聯絡：直接顯示 Email 地址（一樣由瀏覽器端組出，避免被爬蟲收集） */
-import { content, type Locale } from '../data';
+/** 聯絡：主色調卡片＋按鈕；Email 一樣由瀏覽器端組出 */
+import { content, shared, type Locale } from '../data';
 import EmailLink from './EmailLink.astro';
-import Section from './Section.astro';
+import CopyEmail from './CopyEmail.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -12,9 +13,58 @@ const { locale } = Astro.props;
 const c = content[locale];
 ---
 
-<Section title={c.ui.contact} id="contact">
-  <p>
-    {c.ui.contactText}{' '}
-    <EmailLink label="Email" showAddress />
+<section id="contact" class="contact reveal">
+  <h2 class="title">{c.ui.contact}</h2>
+  <p class="text">
+    {c.ui.contactText}
+    <EmailLink class="address" showAddress />
   </p>
-</Section>
+  <div class="buttons no-print">
+    <EmailLink class="btn btn-filled interactive">
+      <Icon name="mail" />
+      {c.ui.emailMe}
+    </EmailLink>
+    <CopyEmail locale={locale} class="btn-outlined" />
+    {
+      shared.links.map((l) => (
+        <a class="btn btn-outlined interactive" href={l.href} target="_blank" rel="noopener me">
+          <Icon name="arrow_outward" />
+          {l.label}
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .contact {
+    padding: 40px 24px;
+    border-radius: var(--r-xl);
+    background: var(--primary-container);
+    color: var(--on-primary-container);
+    text-align: center;
+  }
+  .title {
+    font-size: var(--headline-s);
+    font-weight: 400;
+  }
+  .text {
+    margin-top: 8px;
+  }
+  .text :global(.address) {
+    color: inherit;
+    font-weight: 500;
+    margin-left: 4px;
+  }
+  .buttons {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  .buttons :global(.btn-outlined) {
+    color: var(--on-primary-container);
+    border-color: currentColor;
+  }
+</style>

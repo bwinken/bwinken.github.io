@@ -1,7 +1,8 @@
 ---
 /** 首頁：兩種語言共用同一個版面，內容來自 src/data/{zh,en}.ts */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Header from './Header.astro';
+import TopBar from './TopBar.astro';
+import Hero from './Hero.astro';
 import Work from './Work.astro';
 import Experience from './Experience.astro';
 import Education from './Education.astro';
@@ -22,8 +23,9 @@ const updated = new Date().toISOString().slice(0, 10);
 
 <BaseLayout locale={locale}>
   <slot name="head" slot="head" />
+  <TopBar locale={locale} />
   <main class="page">
-    <Header locale={locale} />
+    <Hero locale={locale} />
     <Work locale={locale} />
     <Experience locale={locale} />
     <Education locale={locale} />
@@ -34,12 +36,44 @@ const updated = new Date().toISOString().slice(0, 10);
       © {year} {c.altName ?? c.name} · {c.ui.lastUpdated} {updated}
     </footer>
   </main>
+  <div class="snackbar" role="status" aria-live="polite" data-snackbar></div>
 </BaseLayout>
+
+<script>
+  import '../scripts/ui';
+</script>
 
 <style>
   footer {
-    padding-top: var(--space-3);
-    font-size: var(--fs-small);
-    color: var(--faint);
+    margin-top: -32px;
+    text-align: center;
+    font-size: var(--label-m);
+    color: var(--on-surface-variant);
+  }
+  /* M3 snackbar */
+  .snackbar {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 20;
+    min-width: 200px;
+    max-width: calc(100vw - 32px);
+    padding: 14px 20px;
+    border-radius: 4px;
+    background: var(--inverse-surface);
+    color: var(--inverse-on-surface);
+    font-size: var(--body-m);
+    box-shadow: var(--shadow-2);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 16px);
+    transition:
+      opacity 0.2s var(--ease),
+      transform 0.25s var(--ease);
+  }
+  .snackbar:global(.show) {
+    opacity: 1;
+    transform: translate(-50%, 0);
   }
 </style>

@@ -1,0 +1,165 @@
+---
+/**
+ * 頂部導覽列（M3 top app bar）：捲動後加上底色與陰影；
+ * 分頁會依目前捲到的區塊亮起（邏輯在 src/scripts/ui.ts）。
+ */
+import { content, locales, type Locale } from '../data';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+const other: Locale = locale === 'zh' ? 'en' : 'zh';
+const tabs = (['work', 'experience', 'education', 'skills', 'contact'] as const).map((id) => ({
+  id,
+  label: c.ui.nav[id],
+}));
+---
+
+<header class="topbar no-print" data-topbar>
+  <div class="inner">
+    <a class="brand" href="#top">{c.name}</a>
+    <nav class="tabs" aria-label="Sections">
+      {
+        tabs.map((t) => (
+          <a class="tab interactive" href={`#${t.id}`} data-tab={t.id}>
+            <span class="tab-label">{t.label}</span>
+          </a>
+        ))
+      }
+    </nav>
+    <div class="actions">
+      <button type="button" class="icon-btn interactive theme-toggle" data-theme-toggle aria-label={c.ui.toggleTheme} title={c.ui.toggleTheme}>
+        <Icon name="dark_mode" class="to-dark" />
+        <Icon name="light_mode" class="to-light" />
+      </button>
+      <a class="btn btn-outlined interactive lang" href={locales[other].path} hreflang={locales[other].htmlLang} data-lang-switch={other}>
+        <Icon name="translate" />
+        {c.ui.switchLanguage}
+      </a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--bg);
+    transition:
+      background-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+  .topbar[data-scrolled] {
+    background: var(--surface-container);
+    box-shadow: 0 1px 0 var(--outline-variant);
+  }
+  .inner {
+    max-width: var(--maxw);
+    margin: 0 auto;
+    padding: 0 16px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'brand actions'
+      'tabs tabs';
+    align-items: center;
+  }
+  @media (min-width: 860px) {
+    .inner {
+      height: var(--bar-h);
+      padding: 0 24px;
+      grid-template-columns: auto 1fr auto;
+      grid-template-areas: 'brand tabs actions';
+      gap: 24px;
+    }
+  }
+  .brand {
+    grid-area: brand;
+    font-size: var(--title-l);
+    color: var(--on-surface);
+    text-decoration: none;
+    padding: 12px 0;
+  }
+  .tabs {
+    grid-area: tabs;
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 0 -16px;
+    padding: 0 8px;
+  }
+  .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  @media (min-width: 860px) {
+    .tabs {
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+      align-self: stretch;
+    }
+  }
+  .tab {
+    display: grid;
+    place-items: center;
+    padding: 0 16px;
+    height: 48px;
+    color: var(--on-surface-variant);
+    font: 500 var(--label-l) / 1 var(--font);
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  @media (min-width: 860px) {
+    .tab {
+      height: 100%;
+    }
+  }
+  .tab-label {
+    position: relative;
+    display: grid;
+    place-items: center;
+    height: 100%;
+  }
+  /* M3 分頁指示條：與文字同寬，上方圓角 */
+  .tab-label::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform 0.25s var(--ease);
+  }
+  .tab[aria-current='true'] {
+    color: var(--primary);
+  }
+  .tab[aria-current='true'] .tab-label::after {
+    transform: scaleX(1);
+  }
+  .actions {
+    grid-area: actions;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lang {
+    height: 36px;
+    padding: 0 16px;
+  }
+  /* 主題按鈕：目前是淺色時顯示月亮（切到深色），反之顯示太陽 */
+  html:not(.js) .theme-toggle {
+    display: none;
+  }
+  :global([data-theme='dark'] .to-dark),
+  :global(:root:not([data-theme='dark']) .to-light) {
+    display: none;
+  }
+</style>

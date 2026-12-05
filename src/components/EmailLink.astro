@@ -2,12 +2,12 @@
 /**
  * Email 連結：網址不直接寫在 HTML 裡，而是在瀏覽器端用 JS 組出 mailto:，
  * 可以擋掉大部分收集 Email 的爬蟲。
- * showAddress=true 時，連結文字會顯示完整 Email。
+ * 內容可以放圖示和文字（slot）；showAddress=true 時連結文字會換成完整 Email。
  */
 import { shared } from '../data';
 
 interface Props {
-  label: string;
+  label?: string;
   class?: string;
   showAddress?: boolean;
 }
@@ -20,7 +20,7 @@ const { label, class: className, showAddress = false } = Astro.props;
   href="#contact"
   data-email-user={shared.email.user}
   data-email-domain={shared.email.domain}
-  data-show-address={showAddress ? 'true' : undefined}>{label}</a
+  data-show-address={showAddress ? 'true' : undefined}><slot>{label}</slot></a
 >
 
 <script>

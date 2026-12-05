@@ -1,7 +1,8 @@
 ---
-/** 技能：每類一行，左邊分類、右邊項目，用間隔點分開 */
+/** 技能：一張卡片，每類一列；左邊分類、右邊 Chip */
 import { content, type Locale } from '../data';
 import Section from './Section.astro';
+import Icon from './Icon.astro';
 
 interface Props {
   locale: Locale;
@@ -12,15 +13,20 @@ const c = content[locale];
 ---
 
 <Section title={c.ui.skills} id="skills">
-  <dl class="skills">
+  <dl class="skills card reveal">
     {
       c.skills.map((g) => (
-        <div class="group">
-          <dt>{g.category}</dt>
+        <div class="row">
+          <dt class="cat">
+            <Icon name={g.icon} />
+            {g.category}
+          </dt>
           <dd>
-            {g.items.map((s) => (
-              <span class="item">{s}</span>
-            ))}
+            <ul class="chips">
+              {g.items.map((s) => (
+                <li class="chip">{s}</li>
+              ))}
+            </ul>
           </dd>
         </div>
       ))
@@ -31,35 +37,41 @@ const c = content[locale];
 <style>
   .skills {
     margin: 0;
-    display: grid;
-    gap: var(--space-2);
+    padding: 8px 24px;
   }
-  .group {
+  .row {
     display: grid;
-    gap: 0 var(--space-3);
+    gap: 10px;
+    padding: 16px 0;
   }
-  @media (min-width: 560px) {
-    .group {
-      grid-template-columns: 120px minmax(0, 1fr);
+  .row + .row {
+    border-top: 1px solid var(--outline-variant);
+  }
+  @media (min-width: 640px) {
+    .row {
+      grid-template-columns: 180px minmax(0, 1fr);
+      align-items: center;
+      gap: 16px;
     }
   }
-  dt {
-    font-size: var(--fs-meta);
-    color: var(--faint);
+  .cat {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: var(--title-m);
+    font-weight: 500;
+  }
+  .cat :global(.icon) {
+    color: var(--primary);
+    width: 20px;
+    height: 20px;
   }
   dd {
     margin: 0;
+  }
+  .chips {
     display: flex;
     flex-wrap: wrap;
-    font-size: var(--fs-meta);
-  }
-  /* 每個項目不拆行，項目之間用間隔點分開 */
-  .item {
-    white-space: nowrap;
-  }
-  .item + .item::before {
-    content: '·';
-    margin: 0 8px;
-    color: var(--faint);
+    gap: 8px;
   }
 </style>

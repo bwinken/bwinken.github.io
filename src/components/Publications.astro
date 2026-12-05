@@ -13,8 +13,8 @@ const c = content[locale];
 
 {
   c.publications.length > 0 && (
-    <Section title={c.ui.publications} id="publications">
-      <ol class="pubs">
+    <Section title={c.ui.publications} id="publications" icon="description">
+      <ol class="pubs card reveal">
         {c.publications.map((p) => (
           <li>
             {p.link ? (
@@ -24,8 +24,8 @@ const c = content[locale];
             ) : (
               <span class="title">{p.title}</span>
             )}
-            <div class="muted">{p.authors}</div>
-            <div class="venue muted">{p.venue}</div>
+            <div class="meta">{p.authors}</div>
+            <div class="meta venue">{p.venue}</div>
           </li>
         ))}
       </ol>
@@ -35,12 +35,20 @@ const c = content[locale];
 
 <style>
   .pubs {
-    display: grid;
-    gap: var(--space-3);
-    font-size: var(--fs-meta);
+    padding: 8px 24px;
+    font-size: var(--body-m);
+  }
+  .pubs li {
+    padding: 14px 0;
+  }
+  .pubs li + li {
+    border-top: 1px solid var(--outline-variant);
   }
   .title {
-    font-weight: 700;
+    font-weight: 500;
+  }
+  .meta {
+    color: var(--on-surface-variant);
   }
   .venue {
     font-style: italic;

@@ -1,6 +1,7 @@
 ---
-import '@fontsource/lato/latin-400.css';
-import '@fontsource/lato/latin-700.css';
+import '@fontsource/google-sans/latin-400.css';
+import '@fontsource/google-sans/latin-500.css';
+import '@fontsource/google-sans/latin-700.css';
 import '../styles/global.css';
 import { content, locales, type Locale } from '../data';
 
@@ -23,6 +24,18 @@ const alternates = (Object.keys(locales) as Locale[]).map((l) => ({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- 在畫面出現前決定深淺色，避免閃一下；手動選過就用選過的，否則跟隨系統 -->
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        r.classList.add('js');
+        try {
+          var t = localStorage.getItem('theme');
+          if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+          r.dataset.theme = t;
+        } catch (e) {}
+      })();
+    </script>
     <title>{meta.title}</title>
     <meta name="description" content={meta.description} />
     <link rel="canonical" href={canonical} />

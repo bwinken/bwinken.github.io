@@ -1,0 +1,24 @@
+---
+/** 複製 Email 的按鈕；複製成功會跳出底部提示（snackbar） */
+import { content, shared, type Locale } from '../data';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const c = content[locale];
+---
+
+<button
+  type="button"
+  class:list={['btn interactive', className]}
+  data-copy-email
+  data-email-user={shared.email.user}
+  data-email-domain={shared.email.domain}
+  data-copied={c.ui.copied}>
+  <Icon name="content_copy" />
+  {c.ui.copyEmail}
+</button>

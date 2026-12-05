@@ -1,0 +1,181 @@
+---
+/** 頁首卡片：頭像、姓名、職稱、摘要、主要按鈕，下面是關鍵數字 */
+import { content, shared, type Locale } from '../data';
+import EmailLink from './EmailLink.astro';
+import CopyEmail from './CopyEmail.astro';
+import Icon from './Icon.astro';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const c = content[locale];
+
+/** 把數字拆出來做跳動動畫，例如「10 萬+」→ 前綴 ''、數字 10、後綴 ' 萬+' */
+const stats = c.stats.map((s) => {
+  const m = s.value.match(/^(\D*?)(\d+)(.*)$/);
+  return { ...s, parts: m ? { pre: m[1], num: Number(m[2]), post: m[3] } : null };
+});
+---
+
+<section class="hero" id="top">
+  <div class="hero-card reveal">
+    {
+      shared.avatar ? (
+        <img class="avatar" src={shared.avatar} alt={c.ui.photoAlt} width="96" height="96" />
+      ) : (
+        <div class="avatar" aria-hidden="true">
+          {c.initial}
+        </div>
+      )
+    }
+    <div class="text">
+      <h1 class="name">
+        {c.name}
+        {c.altName && <span class="alt">{c.altName}</span>}
+      </h1>
+      <p class="headline">{c.headline}</p>
+      <p class="summary">{c.summary}</p>
+      <div class="buttons">
+        <EmailLink class="btn btn-filled interactive">
+          <Icon name="mail" />
+          {c.ui.emailMe}
+        </EmailLink>
+        <CopyEmail locale={locale} class="btn-tonal no-print" />
+        {
+          c.resume && (
+            <a class="btn btn-outlined interactive" href={c.resume} target="_blank" rel="noopener">
+              <Icon name="description" />
+              {c.ui.resume}
+            </a>
+          )
+        }
+        {
+          shared.links.map((l) => (
+            <a class="btn btn-outlined interactive" href={l.href} target="_blank" rel="noopener me">
+              <Icon name="arrow_outward" />
+              {l.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+
+  <dl class="stats">
+    {
+      stats.map((s, i) => (
+        <div class="stat reveal" style={`--d:${i * 70}ms`}>
+          <dd>
+            {s.parts ? (
+              <>
+                {s.parts.pre}
+                <span data-count-to={s.parts.num}>{s.parts.num}</span>
+                {s.parts.post}
+              </>
+            ) : (
+              s.value
+            )}
+          </dd>
+          <dt>{s.label}</dt>
+        </div>
+      ))
+    }
+  </dl>
+</section>
+
+<style>
+  .hero {
+    display: grid;
+    gap: 16px;
+  }
+  .hero-card {
+    display: grid;
+    gap: 24px;
+    padding: 32px 24px;
+    border-radius: var(--r-xl);
+    background: var(--surface-container);
+  }
+  @media (min-width: 760px) {
+    .hero-card {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 32px;
+      padding: 48px;
+    }
+  }
+  .avatar {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    display: grid;
+    place-items: center;
+    background: var(--primary);
+    color: var(--on-primary);
+    font-size: 40px;
+    font-weight: 500;
+  }
+  .name {
+    font-size: var(--display-s);
+    font-weight: 400;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 16px;
+  }
+  .alt {
+    font-size: var(--title-l);
+    color: var(--on-surface-variant);
+  }
+  .headline {
+    margin-top: 8px;
+    font-size: var(--title-m);
+    font-weight: 500;
+    color: var(--primary);
+  }
+  .summary {
+    margin-top: 12px;
+    max-width: 640px;
+    color: var(--on-surface-variant);
+  }
+  .buttons {
+    margin-top: 24px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stats {
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (min-width: 760px) {
+    .stats {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+  }
+  .stat {
+    padding: 20px;
+    border-radius: var(--r-l);
+    background: var(--surface);
+    border: 1px solid var(--outline-variant);
+    transition-delay: var(--d, 0ms);
+  }
+  dd {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.2;
+    color: var(--primary);
+    font-variant-numeric: tabular-nums;
+  }
+  dt {
+    margin-top: 6px;
+    font-size: var(--body-m);
+    color: var(--on-surface-variant);
+    line-height: 1.45;
+  }
+</style>
